@@ -52,7 +52,7 @@
     { id: "about", label: "Tentang Saya", icon: "user" },
     { id: "projects", label: "Proyek", icon: "folder", count: P.projects.length },
     { id: "skills", label: "Keahlian", icon: "star" },
-    { id: "experience", label: "Pengalaman", icon: "briefcase" },
+    { id: "experience", label: "Fokus", icon: "briefcase" },
     { id: "education", label: "Pendidikan", icon: "cap" },
     { id: "contact", label: "Kontak", icon: "mail" }
   ].filter((s) => s.id !== "education" || P.education.length > 0);
@@ -123,7 +123,7 @@
 
   function experienceHTML() {
     return '' +
-      '<div class="finder-head"><div><h2>Pengalaman</h2><p>Jejak karier dari 2014 hingga sekarang</p></div></div>' +
+      '<div class="finder-head"><div><h2>Fokus &amp; karya</h2><p>AI, sistem internal, sains komputasi, dan developer tools</p></div></div>' +
       '<div class="timeline">' + P.experience.map((e) =>
         '<div class="tl-item">' +
           '<div class="tl-period">' + esc(e.period) + '</div>' +
@@ -149,22 +149,22 @@
   function contactHTML() {
     const p = P.profile;
     return '' +
-      '<div class="finder-head"><div><h2>Kontak</h2><p>Mari bicara soal produk berikutnya</p></div></div>' +
+      '<div class="finder-head"><div><h2>Kontak</h2><p>Freelance, full-time, atau proyek kolaboratif</p></div></div>' +
       '<div class="contact-grid">' +
         '<button class="contact-card" data-copy="' + esc(p.email) + '" data-copy-label="Email">' +
           icon("mail") + '<div><b>Email</b><span>' + esc(p.email) + '</span></div><span class="cc-copy">' + icon("copy") + '</span>' +
         '</button>' +
-        '<button class="contact-card" data-copy="' + esc(p.phone) + '" data-copy-label="Nomor telepon">' +
-          icon("phone") + '<div><b>Telepon</b><span>' + esc(p.phone) + '</span></div><span class="cc-copy">' + icon("copy") + '</span>' +
-        '</button>' +
+        '<a class="contact-card" href="https://' + esc(p.website) + '" target="_blank" rel="noopener" aria-label="Buka website">' +
+          icon("arrow-up-right") + '<div><b>Website</b><span>' + esc(p.website) + '</span></div>' +
+        '</a>' +
         '<div class="contact-card">' +
           icon("location") + '<div><b>Lokasi</b><span>' + esc(p.location) + '</span></div>' +
         '</div>' +
         '<div class="contact-card">' +
-          icon("sparkle") + '<div><b>Status</b><span>' + (p.available ? "Terbuka untuk proyek" : "Sedang sibuk") + '</span></div>' +
+          icon("sparkle") + '<div><b>Status</b><span>' + esc(p.status) + '</span></div>' +
         '</div>' +
       '</div>' +
-      '<div class="section-title">Media sosial</div>' +
+      '<div class="section-title">Tautan</div>' +
       socialRow() +
       '<div class="btn-row">' +
         '<button class="btn primary" data-open-app="mail">' + icon("mail") + 'Kirim pesan</button>' +
@@ -265,7 +265,7 @@
           '</div>' +
           '<div class="pd-body">' +
             '<div class="pd-meta">' +
-              '<div><small>Tahun</small><b>' + p.year + '</b></div>' +
+              '<div><small>Kategori</small><b>' + p.year + '</b></div>' +
               '<div><small>Peran</small><b>' + esc(p.role) + '</b></div>' +
               '<div><small>Teknologi</small><b>' + p.stack.length + ' alat</b></div>' +
             '</div>' +
@@ -279,7 +279,7 @@
           '</div>' +
         '</div>' +
         '<div class="pd-footer">' +
-          '<a class="btn primary" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">' + icon("arrow-up-right") + 'Lihat demo</a>' +
+          (p.links.demo ? '<a class="btn primary" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">' + icon("arrow-up-right") + esc(p.links.demoLabel || "Lihat demo") + '</a>' : '') +
           '<a class="btn" href="' + esc(p.links.repo) + '" target="_blank" rel="noopener">' + icon("code") + 'Kode sumber</a>' +
           '<button class="btn" data-open-app="mail">' + icon("mail") + 'Diskusikan proyek</button>' +
         '</div>' +
@@ -369,9 +369,9 @@
             termRow("whoami", "Identitas singkat"),
             termRow("projects", "Daftar proyek"),
             termRow("skills", "Keahlian"),
-            termRow("experience", "Pengalaman kerja"),
+            termRow("experience", "Fokus &amp; karya"),
             termRow("contact", "Info kontak"),
-            termRow("social", "Tautan media sosial"),
+            termRow("social", "Tautan"),
             termRow("open &lt;x&gt;", "Buka aplikasi atau proyek"),
             termRow("ls", "Isi direktori"),
             termRow("neofetch", "Info sistem"),
@@ -401,7 +401,7 @@
           P.projects.forEach((p, i) => {
             print('  <span class="term-cyan">' + (i + 1) + ". " + esc(p.id) + '</span>  ' + esc(p.name) + ' <span class="term-dim">— ' + esc(p.tagline) + '</span>');
           });
-          print('<span class="term-dim">Buka dengan: open &lt;id&gt; (contoh: open nusa)</span>');
+          print('<span class="term-dim">Buka dengan: open &lt;id&gt; (contoh: open reselai)</span>');
           break;
         case "experience":
           P.experience.forEach((e) => {
@@ -410,9 +410,9 @@
           break;
         case "contact":
           print('Email    : <span class="term-cyan">' + esc(P.profile.email) + '</span>');
-          print('Telepon  : <span class="term-cyan">' + esc(P.profile.phone) + '</span>');
+          print('Website  : <span class="term-cyan">' + esc(P.profile.website) + '</span>');
           print('Lokasi   : ' + esc(P.profile.location));
-          print('Status   : ' + (P.profile.available ? '<span class="term-green">terbuka untuk proyek</span>' : "sedang sibuk"));
+          print('Status   : <span class="term-green">' + esc(P.profile.status) + '</span>');
           break;
         case "social":
           P.profile.socials.forEach((s) => print('<span class="term-cyan">' + esc(s.name) + '</span>  <span class="term-dim">' + esc(s.url) + '</span>'));
@@ -681,12 +681,13 @@
               (p.avatar ? '<img class="paper-photo" src="' + esc(p.avatar) + '" alt="Foto profil ' + esc(p.name) + '">' : '') +
             '</div>' +
             '<div class="paper-contact">' +
-              '<span>' + esc(p.email) + '</span><span>' + esc(p.phone) + '</span><span>' + esc(p.location) + '</span>' +
-              '<span>' + esc(p.website) + '</span>' +
+              '<span>' + esc(p.email) + '</span>' +
+              (p.phone ? '<span>' + esc(p.phone) + '</span>' : '') +
+              '<span>' + esc(p.location) + '</span><span>' + esc(p.website) + '</span>' +
             '</div>' +
             '<h2>Ringkasan</h2>' +
             '<p class="p-summary">' + esc(p.bio[0]) + '</p>' +
-            '<h2>Pengalaman</h2>' +
+            '<h2>Fokus &amp; karya</h2>' +
             P.experience.map((e) =>
               '<div class="p-item">' +
                 '<div class="p-head"><b>' + esc(e.role) + ' — ' + esc(e.company) + '</b><span>' + esc(e.period) + '</span></div>' +
@@ -897,7 +898,7 @@
           '</button>' +
           '<button class="welcome-link" data-open-app="resume">' +
             '<span class="w-ic">' + appIcon("preview") + '</span>' +
-            '<span><b>Baca CV</b><span>Ringkasan pengalaman & keahlian</span></span>' + icon("chev-right") +
+            '<span><b>Baca CV</b><span>Ringkasan fokus & keahlian</span></span>' + icon("chev-right") +
           '</button>' +
         '</div>' +
         '<div class="welcome-foot">Tips: tekan ⌘/Ctrl + Space untuk Spotlight, atau klik kanan desktop untuk opsi cepat.</div>' +

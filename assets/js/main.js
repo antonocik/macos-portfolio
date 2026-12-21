@@ -25,7 +25,7 @@
         p.description.map((t) => '<p>' + esc(t) + '</p>').join("") +
         '<ul class="m-highlights">' + p.highlights.map((h) => '<li>' + icon("check") + '<span>' + esc(h) + '</span></li>').join("") + '</ul>' +
         '<div class="m-p-links">' +
-          '<a class="m-btn primary sm" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">Lihat demo</a>' +
+          (p.links.demo ? '<a class="m-btn primary sm" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">' + esc(p.links.demoLabel || "Lihat demo") + '</a>' : '') +
           '<a class="m-btn sm" href="' + esc(p.links.repo) + '" target="_blank" rel="noopener">Kode sumber</a>' +
         '</div>' +
       '</div>' +
@@ -112,9 +112,9 @@
           '<div class="skill-grid">' + skills + '</div>' +
         '</section>' +
 
-        '<section class="m-section" id="pengalaman">' +
-          '<p class="m-eyebrow">Perjalanan</p>' +
-          '<h2>Pengalaman</h2>' +
+        '<section class="m-section" id="fokus">' +
+          '<p class="m-eyebrow">Fokus</p>' +
+          '<h2>Fokus &amp; karya</h2>' +
           '<div class="timeline">' + experience + '</div>' +
           (P.education.length ? '<h2 style="margin-top:26px">Pendidikan</h2>' + education : "") +
         '</section>' +
@@ -123,9 +123,9 @@
           '<p class="m-eyebrow">Kontak</p>' +
           '<h2>Mari bekerja sama</h2>' +
           '<div class="m-contact-card">' +
-            '<span class="m-pill"><i></i>' + (p.available ? "Terbuka untuk proyek" : "Sedang sibuk") + '</span>' +
+            '<span class="m-pill"><i></i>' + esc(p.status) + '</span>' +
             '<h3>Punya ide yang ingin diwujudkan?</h3>' +
-            '<p>Kirim email atau sapa saya di media sosial. Saya biasanya membalas dalam 1–2 hari kerja.</p>' +
+            '<p>Kirim email atau buka tautan di bawah. Saya biasanya membalas dalam 1–2 hari kerja.</p>' +
             '<a class="m-contact-mail" href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>' +
             '<div class="m-socials">' + socials + '</div>' +
           '</div>' +

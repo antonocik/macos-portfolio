@@ -1,6 +1,8 @@
 # Portofolio macOS Web — Antono
 
-Portofolio interaktif Antono berbentuk desktop macOS yang berjalan di browser. Dibangun dengan HTML, CSS, dan JavaScript murni — tanpa framework dan tanpa proses build. Konten mengikuti profil [antonocik.github.io/antonocik](https://antonocik.github.io/antonocik/).
+Portofolio interaktif Antono berbentuk desktop macOS yang berjalan di browser. Dibangun dengan HTML, CSS, dan JavaScript murni — tanpa framework dan tanpa proses build. Konten mengikuti [README profil antonocik/antonocik](https://github.com/antonocik/antonocik/blob/main/README.md).
+
+**Live:** https://antonocik.github.io/macos-portfolio/
 
 ## Menjalankan
 
@@ -18,8 +20,8 @@ python3 -m http.server 12000
 - **Boot & lock screen** — klik layar boot untuk melewati, lalu tekan `Enter` di layar kunci (kata sandi apa pun diterima).
 - **Dock** — klik ikon untuk membuka aplikasi, hover untuk efek pembesaran.
 - **Jendela** — geser lewat titlebar, ubah ukuran dari pojok kanan bawah, klik dua kali titlebar untuk zoom.
-- **Finder** — jelajahi Tentang Saya, Proyek, Keahlian, Pengalaman, Pendidikan, dan Kontak.
-- **Terminal** — ketik `help`, `projects`, `open nusa`, `neofetch`, `theme dark`, `wallpaper`, `contact`, dan lainnya.
+- **Finder** — jelajahi Tentang Saya, Proyek, Keahlian, Fokus, dan Kontak.
+- **Terminal** — ketik `help`, `projects`, `open reselai`, `neofetch`, `theme dark`, `wallpaper`, `contact`, dan lainnya.
 - **Mail** — tulis pesan, tombol Kirim akan membuka aplikasi email.
 - **Catatan / Foto / CV** — catatan pribadi, tangkapan layar proyek, dan CV siap cetak (`Cetak / Simpan PDF`).
 - **Pengaturan Sistem** — ubah tema terang/gelap/sistem, wallpaper, warna aksen, ukuran dock.
@@ -48,21 +50,21 @@ assets/js/data.js          SEMUA KONTEN PORTOFOLIO (ubah di sini)
 assets/js/apps.js          Renderer aplikasi + perintah Terminal
 assets/js/os.js            Window manager, dock, menu bar, Spotlight, pengaturan, boot/lock
 assets/js/main.js          Bootstrap desktop vs mobile
-assets/img/avatar.jpg      Foto profil (lock screen, Finder, CV, mobile)
+assets/img/                Foto profil + favicon (lock screen, Finder, CV, mobile)
 ```
 
 ## Mengganti konten
 
-Semua teks, proyek, skill, pengalaman, catatan, dan tautan ada di `assets/js/data.js`. Bagian penting:
+Semua teks, proyek, skill, fokus, catatan, dan tautan ada di `assets/js/data.js`. Bagian penting:
 
-- `profile` — nama, inisial avatar, `avatar` (path foto profil), peran, tagline, bio, lokasi, email, telepon, website, status, media sosial, statistik.
-- `projects` — daftar proyek. `theme.from` / `theme.to` mengatur warna kartu, `glyph` mengatur huruf besar di pojok.
-- `skills`, `experience`, `education` — dipakai di Finder dan CV. `skills` berupa grup dengan daftar item; `education` boleh dikosongkan (bagian Pendidikan otomatis disembunyikan).
+- `profile` — nama, inisial avatar, `avatar` (path foto profil), peran, tagline, bio, lokasi, email, website, status, tautan, statistik. `phone` opsional; kosongkan untuk menyembunyikan kartu telepon.
+- `projects` — 14 proyek pilihan dari README. `theme.from` / `theme.to` mengatur warna kartu, `glyph` mengatur huruf besar di pojok. `links.demo` dan `links.repo` berisi URL asli; `links.demoLabel` opsional (mis. `Lihat di npm`). Tombol demo otomatis disembunyikan bila `links.demo` kosong.
+- `skills`, `experience`, `education` — dipakai di Finder dan CV. `experience` ditampilkan sebagai **Fokus & karya** (area fokus, bukan riwayat kerja formal). `skills` berupa grup dengan daftar item; `education` boleh dikosongkan (bagian Pendidikan otomatis disembunyikan).
 - `notes` — isi aplikasi Catatan.
 - `profile.avatar` — path foto profil. Foto otomatis tampil di lock screen, halaman Tentang Saya, header CV, dan header mobile. Ganti `assets/img/avatar.jpg` dengan foto Anda (disarankan rasio 1:1, minimal 512×512).
 - `photos` — pasangan `project` + `caption` untuk aplikasi Foto.
 
-> Profil, proyek, skill, pengalaman, dan kontak mengikuti situs sumber. Tahun & peran tiap proyek disesuaikan dari deskripsi sumber; sesuaikan bila perlu. Tombol demo/kode proyek saat ini mengarah ke profil GitHub karena URL studi kasus tidak dicantumkan di sumber. Sumber tidak mencantumkan pendidikan, jadi bagian Pendidikan disembunyikan otomatis.
+> Profil, proyek, stack, fokus, dan tautan mengikuti README `antonocik/antonocik`. README mencantumkan 14 proyek pilihan; setiap kartu memakai URL repository asli dan demo bila tersedia. README tidak mencantumkan riwayat kerja formal atau pendidikan, jadi bagian Pengalaman ditampilkan sebagai **Fokus & karya** dan Pendidikan disembunyikan otomatis. Nomor telepon juga tidak dicantumkan, sehingga kartu telepon tidak ditampilkan.
 
 Judul tab, meta OG, dan pesan `noscript` ada di `index.html`. Nama pada lock screen, desktop, Finder, CV, dan halaman mobile otomatis mengikuti `profile.name` dan `profile.initials`.
 
@@ -80,7 +82,7 @@ Karena ini situs statis tanpa build step, cukup unggah `index.html`, folder `ass
 
 ## Catatan teknis
 
-- Semua ikon adalah SVG inline; wallpaper dibuat dengan CSS gradient. Tidak ada gambar eksternal.
+- Semua ikon adalah SVG inline; wallpaper dibuat dengan CSS gradient. Foto profil dan favicon disimpan lokal di `assets/img/`; tidak ada gambar eksternal.
 - Font Inter/JetBrains Mono dimuat dari Google Fonts dengan fallback ke font sistem.
 - Efek kaca memakai `backdrop-filter`; browser modern (Chrome, Edge, Safari, Firefox terbaru) disarankan.
 - Halaman tetap bisa dibuka lewat `file://`, tetapi menjalankan server lokal lebih disarankan agar penyimpanan pengaturan dan clipboard berjalan optimal.

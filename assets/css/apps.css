@@ -289,6 +289,8 @@
   background: var(--field);
   color: var(--text);
   text-align: left;
+  text-decoration: none;
+  font: inherit;
   cursor: pointer;
 }
 .contact-card:hover { background: var(--hover); }

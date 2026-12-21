@@ -549,7 +549,7 @@ window.OS = (function () {
       ],
       edit: [
         { label: "Salin Email", action: "copy-email" },
-        { label: "Salin Nomor Telepon", action: "copy-phone" },
+        { label: "Salin Website", action: "copy-website" },
         { sep: true },
         { label: "Pilih Semua", key: "⌘A", disabled: true }
       ],
@@ -563,7 +563,7 @@ window.OS = (function () {
         { label: "Tentang Saya", action: "open-about" },
         { label: "Proyek", action: "open-projects" },
         { label: "Keahlian", action: "open-skills" },
-        { label: "Pengalaman", action: "open-experience" },
+        { label: "Fokus", action: "open-experience" },
         { label: "Kontak", action: "open-contact" },
         { sep: true },
         { label: "CV", action: "open-cv" }
@@ -653,7 +653,7 @@ window.OS = (function () {
       case "open-cv": openApp("resume"); break;
       case "open-terminal": openApp("terminal"); break;
       case "copy-email": copy(P.profile.email, "Email"); break;
-      case "copy-phone": copy(P.profile.phone, "Nomor telepon"); break;
+      case "copy-website": copy(P.profile.website, "Website"); break;
       case "toggle-theme": setTheme(resolvedTheme() === "dark" ? "light" : "dark"); break;
       case "toggle-magnify": setMagnify(!state.magnify); break;
       case "next-wallpaper": {
