@@ -174,7 +174,64 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); 
 }
 .boot.hide { opacity: 0; pointer-events: none; }
 .boot-inner { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-.boot-logo { width: 58px; height: 58px; color: #fff; fill: currentColor; }
+/* Glass "A" brand mark */
+.brand-a {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.08em;
+  color: transparent;
+  background-image:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 36%),
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.98) 47%, transparent 63%),
+    linear-gradient(155deg, #ffffff 0%, #e0f2fe 14%, #bae6fd 33%, #fde68a 53%, #fbbf24 69%, #f59e0b 81%, #22d3ee 100%);
+  background-size: 100% 100%, 260% 100%, 100% 100%;
+  background-position: 0 0, 190% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.55);
+  filter:
+    drop-shadow(0 0 0.1em rgba(255, 255, 255, 0.5))
+    drop-shadow(0 0 0.4em rgba(125, 211, 252, 0.35))
+    drop-shadow(0 0 0.8em rgba(251, 191, 36, 0.22));
+  animation: brandSheen 5.8s ease-in-out infinite, brandFloat 8s ease-in-out infinite;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.brand-a::before {
+  content: "";
+  position: absolute;
+  inset: -0.28em;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.6), rgba(125, 211, 252, 0.34) 36%, rgba(251, 191, 36, 0.18) 62%, transparent 78%);
+  filter: blur(0.3em);
+  opacity: 0.55;
+  animation: brandHalo 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.brand-a-sm { font-size: 18px; }
+.boot-logo { font-size: 72px; }
+@keyframes brandSheen {
+  0%, 12% { background-position: 0 0, 190% 0, 0 0; }
+  48%, 100% { background-position: 0 0, -90% 0, 0 0; }
+}
+@keyframes brandFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-2%) rotate(-1.2deg) scale(1.015); }
+}
+@keyframes brandHalo {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.8; transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-a, .brand-a::before { animation: none; }
+}
 .boot-bar { width: 168px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
 .boot-bar span {
   display: block;
@@ -312,7 +369,7 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); 
 }
 .mb-item:hover, .mb-item.open { background: rgba(255, 255, 255, 0.2); }
 .mb-apple { padding: 0 10px; }
-.mb-apple .ic-fill { width: 15px; height: 15px; }
+.mb-apple .brand-a-sm { font-size: 18px; }
 .mb-app { font-weight: 600; }
 .mb-status {
   height: 22px;

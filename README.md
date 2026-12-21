@@ -26,7 +26,7 @@ python3 -m http.server 12000
 - **Catatan / Foto / CV** — catatan pribadi, tangkapan layar proyek, dan CV siap cetak (`Cetak / Simpan PDF`).
 - **Pengaturan Sistem** — ubah tema terang/gelap/sistem, wallpaper, warna aksen, ukuran dock.
 - **Spotlight** — `⌘/Ctrl + Space` atau ikon kaca pembesar di menu bar.
-- **Menu Apple** — Tentang Mac Ini, Kunci Layar, Mulai Ulang, Matikan.
+- **Menu Antono** — Tentang Mac Ini, Kunci Layar, Mulai Ulang, Matikan.
 - **Klik kanan desktop** — menu cepat (wallpaper, terminal, tutup semua jendela).
 - **Mobile** — di bawah 900px, tampil versi portofolio satu kolom yang responsif.
 
@@ -70,6 +70,7 @@ Judul tab, meta OG, dan pesan `noscript` ada di `index.html`. Nama pada lock scr
 
 ## Kustomisasi tampilan
 
+- **Logo A kaca** — dipakai di boot screen, menu bar, dan About Mac. Gradien kaca, kilau bergerak, dan float diatur oleh `.brand-a` di `assets/css/desktop.css` (animasi `brandSheen`, `brandFloat`, `brandHalo`).
 - **Wallpaper** ada di `assets/css/desktop.css` (kelas `.wp-aurora`, `.wp-sonoma`, `.wp-ventura`, `.wp-graphite`, `.wp-dawn`). Tambahkan varian baru lalu daftarkan di `WALLPAPERS` pada `assets/js/os.js` dan di panel Pengaturan.
 - **Warna aksen** memakai variabel CSS `--accent`; pilihan cepat ada di Pengaturan.
 - **Ukuran dock** memakai `--dock-size` dan dapat diubah lewat slider Pengaturan.

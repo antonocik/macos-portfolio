@@ -11,12 +11,12 @@
 <meta property="og:description" content="Portofolio interaktif Antono berbentuk desktop macOS. Jelajahi 14 proyek pilihan, stack, dan tautan demo lewat Finder, Terminal, dan aplikasi lainnya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/desktop.css?v=20251221-readme">
-<link rel="stylesheet" href="assets/css/apps.css?v=20251221-readme">
-<link rel="stylesheet" href="assets/css/mobile.css?v=20251221-readme">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png?v=20251221-readme">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png?v=20251221-readme">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/desktop.css?v=20251221-logo-a">
+<link rel="stylesheet" href="assets/css/apps.css?v=20251221-logo-a">
+<link rel="stylesheet" href="assets/css/mobile.css?v=20251221-logo-a">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png?v=20251221-logo-a">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png?v=20251221-logo-a">
 </head>
 <body>
 <noscript>
@@ -32,7 +32,7 @@
 <!-- ============ BOOT ============ -->
 <div id="boot" class="boot" aria-hidden="true">
   <div class="boot-inner">
-    <svg class="boot-logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-apple"></use></svg>
+    <span class="brand-a boot-logo" aria-hidden="true">A</span>
     <div class="boot-bar"><span></span></div>
   </div>
 </div>
@@ -54,7 +54,7 @@
         <svg class="ic" viewBox="0 0 24 24"><use href="#i-chev-right"></use></svg>
       </button>
     </form>
-    <p class="lock-hint">Tekan <kbd>Enter</kbd> untuk masuk </p>
+    <p class="lock-hint">Tekan <kbd>Enter</kbd> untuk masuk</p>
   </div>
   <div class="lock-footer">macOS · Web Edition</div>
 </div>
@@ -66,8 +66,8 @@
 
   <nav id="menubar" class="menubar" aria-label="Menu bar">
     <div class="mb-left">
-      <button class="mb-item mb-apple" id="mb-apple" aria-label="Menu Apple" aria-haspopup="true">
-        <svg class="ic-fill" viewBox="0 0 24 24"><use href="#i-apple"></use></svg>
+      <button class="mb-item mb-apple" id="mb-apple" aria-label="Menu Antono" aria-haspopup="true">
+        <span class="brand-a brand-a-sm" aria-hidden="true">A</span>
       </button>
       <button class="mb-item mb-app" id="mb-appname" aria-haspopup="true">Finder</button>
       <button class="mb-item" data-menu="file" aria-haspopup="true">Berkas</button>
@@ -160,10 +160,6 @@
 <!-- ============ ICON SPRITE ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-      <path d="M15.9 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.5-1-2.5-3.6z"/>
-      <path d="M14.6 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/>
-    </symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 8.5a15 15 0 0 1 19 0"/><path d="M5.5 12a10.5 10.5 0 0 1 13 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="3"/><path d="M22 10.5v3"/><rect x="4.5" y="9.5" width="11" height="5" rx="1.4" fill="currentColor" stroke="none"/></symbol>
@@ -305,9 +301,9 @@
   </defs>
 </svg>
 
-<script src="assets/js/data.js?v=20251221-readme"></script>
-<script src="assets/js/apps.js?v=20251221-readme"></script>
-<script src="assets/js/os.js?v=20251221-readme"></script>
-<script src="assets/js/main.js?v=20251221-readme"></script>
+<script src="assets/js/data.js?v=20251221-logo-a"></script>
+<script src="assets/js/apps.js?v=20251221-logo-a"></script>
+<script src="assets/js/os.js?v=20251221-logo-a"></script>
+<script src="assets/js/main.js?v=20251221-logo-a"></script>
 </body>
 </html>

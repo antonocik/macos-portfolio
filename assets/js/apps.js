@@ -908,7 +908,7 @@
   function renderAboutMac() {
     return '' +
       '<div class="aboutmac">' +
-        '<svg class="am-logo ic-fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-apple"></use></svg>' +
+        '<span class="brand-a am-logo" aria-hidden="true">A</span>' +
         '<h1>MacBook Pro</h1>' +
         '<div class="am-sub">14 inci, 2026</div>' +
         '<div class="am-specs">' +
