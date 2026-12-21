@@ -34,6 +34,9 @@
 
   function mobileHTML() {
     const p = P.profile;
+    const avatar = p.avatar
+      ? '<span class="m-avatar has-photo" style="background-image:url(' + esc(p.avatar) + ')" role="img" aria-label="Foto profil ' + esc(p.name) + '"></span>'
+      : '<span class="m-avatar">' + esc(p.initials) + '</span>';
     const skills = P.skills.map((g) =>
       '<div class="skill-card">' +
         '<h3><span class="skill-ico" style="color:' + (g.color || "#818cf8") + '">' + icon(g.icon) + '</span>' + esc(g.group) + '</h3>' +
@@ -70,7 +73,7 @@
     return '' +
       '<header class="m-header">' +
         '<div class="m-brand">' +
-          '<span class="m-avatar">' + esc(p.initials) + '</span>' +
+          avatar +
           '<div><b>' + esc(p.name) + '</b><small>' + esc(p.role) + '</small></div>' +
         '</div>' +
         '<a class="m-header-btn" href="#kontak">Kontak</a>' +

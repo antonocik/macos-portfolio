@@ -48,16 +48,18 @@ assets/js/data.js          SEMUA KONTEN PORTOFOLIO (ubah di sini)
 assets/js/apps.js          Renderer aplikasi + perintah Terminal
 assets/js/os.js            Window manager, dock, menu bar, Spotlight, pengaturan, boot/lock
 assets/js/main.js          Bootstrap desktop vs mobile
+assets/img/avatar.jpg      Foto profil (lock screen, Finder, CV, mobile)
 ```
 
 ## Mengganti konten
 
 Semua teks, proyek, skill, pengalaman, catatan, dan tautan ada di `assets/js/data.js`. Bagian penting:
 
-- `profile` — nama, inisial avatar, peran, tagline, bio, lokasi, email, telepon, website, status, media sosial, statistik.
+- `profile` — nama, inisial avatar, `avatar` (path foto profil), peran, tagline, bio, lokasi, email, telepon, website, status, media sosial, statistik.
 - `projects` — daftar proyek. `theme.from` / `theme.to` mengatur warna kartu, `glyph` mengatur huruf besar di pojok.
 - `skills`, `experience`, `education` — dipakai di Finder dan CV. `skills` berupa grup dengan daftar item; `education` boleh dikosongkan (bagian Pendidikan otomatis disembunyikan).
 - `notes` — isi aplikasi Catatan.
+- `profile.avatar` — path foto profil. Foto otomatis tampil di lock screen, halaman Tentang Saya, header CV, dan header mobile. Ganti `assets/img/avatar.jpg` dengan foto Anda (disarankan rasio 1:1, minimal 512×512).
 - `photos` — pasangan `project` + `caption` untuk aplikasi Foto.
 
 > Profil, proyek, skill, pengalaman, dan kontak mengikuti situs sumber. Tahun & peran tiap proyek disesuaikan dari deskripsi sumber; sesuaikan bila perlu. Tombol demo/kode proyek saat ini mengarah ke profil GitHub karena URL studi kasus tidak dicantumkan di sumber. Sumber tidak mencantumkan pendidikan, jadi bagian Pendidikan disembunyikan otomatis.

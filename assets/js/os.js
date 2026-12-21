@@ -918,7 +918,19 @@ window.OS = (function () {
     const nameEl = $("#lock-name");
     const avatarEl = $("#lock-avatar");
     if (nameEl) nameEl.textContent = p.name;
-    if (avatarEl) avatarEl.textContent = p.initials;
+    if (avatarEl) {
+      if (p.avatar) {
+        avatarEl.textContent = "";
+        avatarEl.style.backgroundImage = "url('" + p.avatar + "')";
+        avatarEl.classList.add("has-photo");
+        avatarEl.setAttribute("role", "img");
+        avatarEl.setAttribute("aria-label", "Foto profil " + p.name);
+      } else {
+        avatarEl.textContent = p.initials;
+        avatarEl.style.backgroundImage = "";
+        avatarEl.classList.remove("has-photo");
+      }
+    }
     const wLoc = $(".w-clock-place");
     if (wLoc && wLoc.lastChild) wLoc.lastChild.textContent = " " + p.location.split(",")[0];
     const wRow = $(".w-status-row");

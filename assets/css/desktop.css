@@ -209,6 +209,11 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); 
   align-items: center;
   width: min(320px, 86vw);
 }
+.avatar-lg.has-photo, .avatar-md.has-photo, .m-avatar.has-photo {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 .avatar-lg {
   width: 86px;
   height: 86px;

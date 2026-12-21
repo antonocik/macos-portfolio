@@ -67,9 +67,12 @@
 
   function aboutHTML() {
     const p = P.profile;
+    const avatar = p.avatar
+      ? '<div class="avatar-md has-photo" style="background-image:url(' + esc(p.avatar) + ')" role="img" aria-label="Foto profil ' + esc(p.name) + '"></div>'
+      : '<div class="avatar-md">' + esc(p.initials) + '</div>';
     return '' +
       '<div class="about-hero">' +
-        '<div class="avatar-md">' + esc(p.initials) + '</div>' +
+        avatar +
         '<div>' +
           '<div class="about-name">' + esc(p.name) + '</div>' +
           '<div class="about-role">' + esc(p.role) + '</div>' +
@@ -670,8 +673,13 @@
         '</div>' +
         '<div class="preview-scroll">' +
           '<article class="paper">' +
-            '<h1>' + esc(p.name) + '</h1>' +
-            '<div class="paper-role">' + esc(p.role) + '</div>' +
+            '<div class="paper-head">' +
+              '<div>' +
+                '<h1>' + esc(p.name) + '</h1>' +
+                '<div class="paper-role">' + esc(p.role) + '</div>' +
+              '</div>' +
+              (p.avatar ? '<img class="paper-photo" src="' + esc(p.avatar) + '" alt="Foto profil ' + esc(p.name) + '">' : '') +
+            '</div>' +
             '<div class="paper-contact">' +
               '<span>' + esc(p.email) + '</span><span>' + esc(p.phone) + '</span><span>' + esc(p.location) + '</span>' +
               '<span>' + esc(p.website) + '</span>' +

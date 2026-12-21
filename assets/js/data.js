@@ -6,6 +6,7 @@ window.PORTFOLIO = {
   profile: {
     name: "Antono",
     initials: "A",
+    avatar: "assets/img/avatar.jpg",
     role: "Principal Fullstack Developer",
     tagline: "Membangun solusi digital yang cepat, andal, dan siap skala enterprise.",
     location: "Indonesia",
