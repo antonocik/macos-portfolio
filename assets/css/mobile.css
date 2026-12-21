@@ -1,0 +1,238 @@
+/* ============================================================
+   Tampilan mobile — portofolio satu kolom
+   ============================================================ */
+
+.mobile { display: none; }
+
+@media (max-width: 900px) {
+  html, body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #07080f;
+    scroll-behavior: smooth;
+  }
+
+  #desktop, #boot, #lock, #spotlight, #control-center, #context-menu, #toasts {
+    display: none !important;
+  }
+
+  .mobile {
+    --text: #f5f5f7;
+    --text-2: rgba(245, 245, 247, 0.72);
+    --text-3: rgba(245, 245, 247, 0.48);
+    --win-body: transparent;
+    --field: rgba(255, 255, 255, 0.06);
+    --hairline: rgba(255, 255, 255, 0.1);
+    --hover: rgba(255, 255, 255, 0.07);
+    --sel: rgba(10, 132, 255, 0.18);
+    --accent: #0a84ff;
+    display: block;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+      radial-gradient(90% 46% at 50% -8%, rgba(99, 102, 241, 0.4), transparent 70%),
+      radial-gradient(60% 34% at 96% 18%, rgba(34, 211, 238, 0.14), transparent 70%),
+      radial-gradient(70% 36% at 0% 62%, rgba(236, 72, 153, 0.1), transparent 70%),
+      #07080f;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .m-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(9, 11, 20, 0.72);
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+  .m-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .m-avatar {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #231603;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  }
+  .m-brand b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .m-brand small { display: block; font-size: 10.5px; color: rgba(245, 245, 247, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-header-btn {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 0.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .m-header-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+  .m-hero { max-width: 720px; margin: 0 auto; padding: 42px 20px 30px; }
+  .m-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    border: 0.5px solid rgba(52, 211, 153, 0.32);
+    background: rgba(52, 211, 153, 0.12);
+    color: #6ee7b7;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .m-pill i { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  .m-hero h1 {
+    margin: 18px 0 6px;
+    font-size: clamp(32px, 9vw, 46px);
+    font-weight: 800;
+    letter-spacing: -1.4px;
+    line-height: 1.04;
+    background: linear-gradient(115deg, #ffffff 10%, #c7d2fe 58%, #a5f3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .m-role { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #fbbf24; }
+  .m-tagline { max-width: 54ch; margin: 0 0 22px; font-size: 14px; line-height: 1.68; color: rgba(245, 245, 247, 0.7); }
+  .m-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .m-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: 0.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .m-btn:hover { background: rgba(255, 255, 255, 0.12); }
+  .m-btn.primary { border-color: transparent; background: #0a84ff; box-shadow: 0 8px 22px rgba(10, 132, 255, 0.34); }
+  .m-btn.primary:hover { background: #1a8cff; }
+  .m-btn.sm { padding: 7px 12px; font-size: 11.5px; }
+  .m-btn .ic { width: 15px; height: 15px; }
+
+  .m-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 26px; }
+  .m-stat { padding: 12px 10px; border: 0.5px solid rgba(255, 255, 255, 0.1); border-radius: 12px; background: rgba(255, 255, 255, 0.055); }
+  .m-stat b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+  .m-stat span { display: block; margin-top: 2px; font-size: 9.5px; line-height: 1.3; color: rgba(245, 245, 247, 0.52); }
+
+  .m-section { max-width: 720px; margin: 0 auto; padding: 30px 20px; scroll-margin-top: 74px; }
+  .m-eyebrow { margin: 0 0 6px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #fbbf24; }
+  .m-section > h2 { margin: 0 0 16px; font-size: 22px; font-weight: 700; letter-spacing: -0.6px; }
+  .m-bio p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.8; color: rgba(245, 245, 247, 0.72); }
+  .m-loc { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11.5px; color: rgba(245, 245, 247, 0.48); }
+  .m-loc .ic { width: 13px; height: 13px; }
+
+  .m-projects { display: flex; flex-direction: column; gap: 14px; }
+  .m-project {
+    overflow: hidden;
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.045);
+  }
+  .m-project summary { display: block; list-style: none; cursor: pointer; }
+  .m-project summary::-webkit-details-marker { display: none; }
+  .m-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+  .m-thumb::after { content: ""; position: absolute; inset: 0; background: radial-gradient(110% 90% at 82% 0%, rgba(255, 255, 255, 0.32), transparent 56%); }
+  .m-thumb .mock { inset: 12% 12% 0; }
+  .m-thumb .proj-glyph { bottom: 2px; }
+  .m-year {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .m-p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 13px 15px; }
+  .m-p-head h3 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.2px; }
+  .m-p-head span { display: block; margin-top: 2px; font-size: 11.5px; color: rgba(245, 245, 247, 0.52); }
+  .m-plus { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); color: rgba(245, 245, 247, 0.7); font-size: 15px; line-height: 1; transition: transform 0.2s; }
+  .m-project[open] .m-plus { transform: rotate(45deg); }
+  .m-p-body { padding: 0 15px 16px; border-top: 0.5px solid rgba(255, 255, 255, 0.08); }
+  .m-p-body .chips { margin: 12px 0; }
+  .m-p-body p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.7; color: rgba(245, 245, 247, 0.68); }
+  .m-highlights { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .m-highlights li { display: flex; gap: 7px; font-size: 12px; line-height: 1.5; color: rgba(245, 245, 247, 0.68); }
+  .m-highlights .ic { width: 14px; height: 14px; margin-top: 1px; color: #34d399; }
+  .m-p-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .m-p-body .chip { border-color: rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.06); color: rgba(245, 245, 247, 0.7); }
+  .m-p-body .chip.accent { background: rgba(10, 132, 255, 0.16); color: #8ecbff; border-color: transparent; }
+
+  .mobile .skill-grid { grid-template-columns: 1fr; gap: 10px; }
+  .mobile .skill-card { padding: 14px 15px; }
+  .mobile .skill-card h3 { font-size: 12.5px; }
+  .mobile .skill-card .chips { gap: 6px; }
+  .mobile .skill-card .chip { padding: 4px 8px; font-size: 10.5px; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); color: rgba(245, 245, 247, 0.72); }
+  .mobile .bar { background: rgba(255, 255, 255, 0.12); }
+
+  .mobile .timeline { padding-left: 18px; }
+  .mobile .timeline::before { background: rgba(255, 255, 255, 0.12); }
+  .mobile .tl-item::before { background: #0b0d17; border-color: #0a84ff; }
+  .mobile .tl-role { font-size: 14px; }
+  .mobile .tl-summary, .mobile .tl-list { font-size: 12px; }
+  .mobile .tl-company { font-size: 11.5px; color: #7db8ff; }
+  .mobile .edu-item { border-bottom-color: rgba(255, 255, 255, 0.08); }
+  .mobile .edu-ico { background: rgba(10, 132, 255, 0.16); color: #7db8ff; }
+
+  .m-contact-card {
+    padding: 20px;
+    border: 0.5px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(34, 211, 238, 0.16), transparent 60%),
+      linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(99, 102, 241, 0.06));
+  }
+  .m-contact-card h3 { margin: 12px 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.4px; }
+  .m-contact-card p { margin: 0 0 14px; font-size: 12.5px; line-height: 1.7; color: rgba(245, 245, 247, 0.7); }
+  .m-contact-mail { display: block; margin-bottom: 16px; font-size: 15px; font-weight: 600; color: #fff; text-decoration: none; word-break: break-all; }
+  .m-contact-mail:hover { color: #8ecbff; }
+  .m-socials { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .m-social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .m-social:hover { background: rgba(255, 255, 255, 0.1); }
+  .m-social .social-badge { width: 24px; height: 24px; flex: 0 0 24px; font-size: 9px; }
+  .m-social b { display: block; font-size: 11.5px; font-weight: 600; }
+  .m-social small { display: block; font-size: 9.5px; color: rgba(245, 245, 247, 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-social span:last-child { min-width: 0; }
+
+  .m-footer { max-width: 720px; margin: 0 auto; padding: 24px 20px 44px; font-size: 10.5px; line-height: 1.7; text-align: center; color: rgba(245, 245, 247, 0.38); }
+}
+
+@media (max-width: 380px) {
+  .m-stats { grid-template-columns: repeat(2, 1fr); }
+  .m-socials { grid-template-columns: 1fr; }
+}
