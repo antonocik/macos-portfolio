@@ -335,7 +335,7 @@
         '<span class="term-green">antono@portfolio</span>',
         '<span class="term-dim">----------------</span>',
         '<span class="term-cyan">OS</span>: Antono OS 1.0 (Web Edition)',
-        '<span class="term-cyan">Host</span>: MacBook Pro (14-inch)',
+        '<span class="term-cyan">Host</span>: Abook Pro (14-inch)',
         '<span class="term-cyan">Kernel</span>: HTML/CSS/JS',
         '<span class="term-cyan">Shell</span>: zsh 5.9',
         '<span class="term-cyan">DE</span>: Aqua',
@@ -909,7 +909,7 @@
     return '' +
       '<div class="aboutmac">' +
         '<span class="brand-a am-logo" aria-hidden="true">A</span>' +
-        '<h1>MacBook Pro</h1>' +
+        '<h1>Abook Pro</h1>' +
         '<div class="am-sub">14 inci, 2026</div>' +
         '<div class="am-specs">' +
           '<div><span>Chip</span><b>Portfolio M3 Pro</b></div>' +
