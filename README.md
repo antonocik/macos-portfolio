@@ -71,6 +71,7 @@ Judul tab, meta OG, dan pesan `noscript` ada di `index.html`. Nama pada lock scr
 ## Kustomisasi tampilan
 
 - **Logo A kaca** — dipakai di boot screen, menu bar, dan About Mac. Gradien kaca, kilau bergerak, dan float diatur oleh `.brand-a` di `assets/css/desktop.css` (animasi `brandSheen`, `brandFloat`, `brandHalo`).
+- **Icon aplikasi kaca** — set squircle glass untuk Finder, Mail, Catatan, Foto, Terminal, CV, Pengaturan, Trash, Selamat Datang, Proyek, folder, dan About. Gradien `g*` dan overlay `glassSquircle` ada di sprite `index.html`. Icon UI kecil (menu bar, sidebar Finder) tetap line-icon agar tajam di ukuran 14–18px.
 - **Wallpaper** ada di `assets/css/desktop.css` (kelas `.wp-aurora`, `.wp-sonoma`, `.wp-ventura`, `.wp-graphite`, `.wp-dawn`). Tambahkan varian baru lalu daftarkan di `WALLPAPERS` pada `assets/js/os.js` dan di panel Pengaturan.
 - **Warna aksen** memakai variabel CSS `--accent`; pilihan cepat ada di Pengaturan.
 - **Ukuran dock** memakai `--dock-size` dan dapat diubah lewat slider Pengaturan.
