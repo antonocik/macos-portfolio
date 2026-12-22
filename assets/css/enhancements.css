@@ -1,0 +1,235 @@
+/* Shared portfolio upgrades: project filters, project navigation, shortcuts. */
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 14px;
+}
+
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--win-bg) 88%, transparent);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pf-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--hairline));
+  color: var(--text);
+}
+
+.pf-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pf-chip-count {
+  opacity: 0.68;
+  font-size: 10.5px;
+}
+
+.project-empty {
+  margin: 18px 0 6px;
+  padding: 22px 16px;
+  border: 1px dashed var(--hairline);
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.proj-card[hidden] {
+  display: none !important;
+}
+
+.pd-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--win-bg) 92%, transparent);
+}
+
+.pd-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.pd-nav-btn:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--hairline));
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.pd-nav-count {
+  margin: 0 auto;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pd-nav-share {
+  color: var(--accent);
+}
+
+.shortcuts-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.shortcuts-overlay[hidden] {
+  display: none !important;
+}
+
+.shortcuts-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.46);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.shortcuts-panel {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: min(620px, 86vh);
+  overflow: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--win-bg);
+  color: var(--text);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+}
+
+.shortcuts-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.shortcuts-head h2 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+
+.shortcuts-head p {
+  margin: 5px 0 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.shortcuts-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.shortcuts-close:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.shortcuts-list {
+  padding: 8px 20px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 12.5px;
+}
+
+.shortcut-row:last-child {
+  border-bottom: 0;
+}
+
+.shortcut-keys {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.shortcut-keys kbd {
+  min-width: 22px;
+  padding: 2px 6px;
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  color: var(--text);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.shortcut-keys span {
+  color: var(--text-3, var(--text-2));
+  font-size: 10px;
+}
+
+.shortcuts-foot {
+  padding: 10px 20px 14px;
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+body.shortcuts-open {
+  overflow: hidden;
+}
+
+@media (max-width: 620px) {
+  .pd-nav-count {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  .shortcuts-overlay {
+    padding: 14px;
+  }
+}

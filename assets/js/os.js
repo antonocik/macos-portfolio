@@ -575,6 +575,8 @@ window.OS = (function () {
         { label: "Tutup Semua Jendela", action: "close-all" }
       ],
       help: [
+        { label: "Pintasan Keyboard", key: "?", action: "shortcuts" },
+        { sep: true },
         { label: "Tentang Antono", action: "open-about" },
         { label: "Hubungi Saya", action: "open-contact" },
         { label: "Buka Terminal", action: "open-terminal" }
@@ -652,6 +654,7 @@ window.OS = (function () {
       case "open-contact": openApp("finder", { section: "contact" }); break;
       case "open-cv": openApp("resume"); break;
       case "open-terminal": openApp("terminal"); break;
+      case "shortcuts": if (window.PortfolioEnhancements) window.PortfolioEnhancements.openShortcuts(); break;
       case "copy-email": copy(P.profile.email, "Email"); break;
       case "copy-website": copy(P.profile.website, "Website"); break;
       case "toggle-theme": setTheme(resolvedTheme() === "dark" ? "light" : "dark"); break;

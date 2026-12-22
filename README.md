@@ -21,6 +21,8 @@ python3 -m http.server 12000
 - **Dock** — klik ikon untuk membuka aplikasi, hover untuk efek pembesaran.
 - **Jendela** — geser lewat titlebar, ubah ukuran dari pojok kanan bawah, klik dua kali titlebar untuk zoom.
 - **Finder** — jelajahi Tentang Saya, Proyek, Keahlian, Fokus, dan Kontak.
+- **Filter proyek** — di bagian Proyek, saring kartu berdasarkan kategori (AI, Security, Web, dan lainnya).
+- **Detail proyek** — buka kartu untuk membaca studi kasus, lalu gunakan **Sebelumnya / Berikutnya** atau tombol panah kiri/kanan. **Salin tautan** membuat URL langsung ke proyek tersebut (`#project=...`).
 - **Terminal** — ketik `help`, `projects`, `open reselai`, `neofetch`, `theme dark`, `wallpaper`, `contact`, dan lainnya.
 - **Mail** — tulis pesan, tombol Kirim akan membuka aplikasi email.
 - **Catatan / Foto / CV** — catatan pribadi, tangkapan layar proyek, dan CV siap cetak (`Cetak / Simpan PDF`).
@@ -37,7 +39,9 @@ python3 -m http.server 12000
 | `⌘/Ctrl + Space` atau `⌘/Ctrl + K` | Buka Spotlight |
 | `⌘/Ctrl + W` | Tutup jendela aktif |
 | `⌘/Ctrl + M` | Perkecil jendela aktif |
-| `Esc` | Tutup Spotlight / menu / lightbox |
+| `←` / `→` | Proyek sebelumnya / berikutnya saat detail proyek aktif |
+| `?` | Tampilkan panel pintasan keyboard |
+| `Esc` | Tutup Spotlight / menu / lightbox / panel pintasan |
 
 ## Struktur proyek
 
@@ -46,10 +50,12 @@ index.html                 Markup desktop, layar boot/lock, overlay, dan sprite 
 assets/css/desktop.css     Wallpaper, menu bar, dock, jendela, Spotlight, control center
 assets/css/apps.css        Tampilan tiap aplikasi (Finder, Terminal, Mail, dll.)
 assets/css/mobile.css      Layout portofolio mobile
+assets/css/enhancements.css Filter proyek, navigasi detail, panel pintasan
 assets/js/data.js          SEMUA KONTEN PORTOFOLIO (ubah di sini)
 assets/js/apps.js          Renderer aplikasi + perintah Terminal
 assets/js/os.js            Window manager, dock, menu bar, Spotlight, pengaturan, boot/lock
 assets/js/main.js          Bootstrap desktop vs mobile
+assets/js/enhancements.js  Filter kategori, navigasi proyek, deep link, pintasan keyboard
 assets/img/                Foto profil + favicon (lock screen, Finder, CV, mobile)
 ```
 

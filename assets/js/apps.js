@@ -253,7 +253,7 @@
   function renderProject(payload) {
     const p = project(payload && payload.id) || P.projects[0];
     return '' +
-      '<div class="project-detail">' +
+      '<div class="project-detail" data-project-id="' + p.id + '">' +
         '<div class="pd-scroll">' +
           '<div class="pd-hero" style="' + gradient(p) + '">' +
             '<div class="pd-hero-inner">' +
