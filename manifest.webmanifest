@@ -1,0 +1,20 @@
+{
+  "name": "Antono — macOS Portfolio",
+  "short_name": "Antono macOS",
+  "description": "Portofolio interaktif Antono berbentuk desktop macOS: proyek, studi kasus, CV, dan mode rekruter.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Mode Rekruter", "short_name": "Rekruter", "url": "./?mode=recruiter" },
+    { "name": "CV siap cetak", "short_name": "CV", "url": "cv.html" }
+  ]
+}

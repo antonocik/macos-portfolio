@@ -9,7 +9,7 @@
   const gradient = window.UI.gradient;
 
   function mobileProject(p) {
-    return '<details class="m-project" style="' + gradient(p) + '">' +
+    return '<details class="m-project" data-project="' + p.id + '" style="' + gradient(p) + '">' +
       '<summary aria-label="Detail ' + esc(p.name) + '">' +
         '<div class="m-thumb">' + mockUI() +
           '<span class="m-year">' + p.year + '</span>' +
@@ -87,6 +87,7 @@
           '<div class="m-cta">' +
             '<a class="m-btn primary" href="#proyek">Lihat proyek ' + icon("arrow-up-right") + '</a>' +
             '<a class="m-btn" href="mailto:' + esc(p.email) + '">' + icon("mail") + 'Email</a>' +
+            '<a class="m-btn" href="cv.html">' + icon("doc") + 'CV</a>' +
           '</div>' +
           '<div class="m-stats">' + p.stats.map((s) =>
             '<div class="m-stat"><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></div>'
@@ -131,7 +132,7 @@
           '</div>' +
         '</section>' +
 
-        '<footer class="m-footer">© 2026 ' + esc(p.name) + ' · Dibuat dengan HTML, CSS &amp; JavaScript.<br>Buka di layar lebar untuk menjelajahi versi desktop macOS interaktif.</footer>' +
+        '<footer class="m-footer">© 2026 ' + esc(p.name) + ' · Dibuat dengan HTML, CSS &amp; JavaScript.<br>Buka di layar lebar untuk menjelajahi versi ' + esc((window.PORTFOLIO_THEME && window.PORTFOLIO_THEME.labels && window.PORTFOLIO_THEME.labels.desktop) || "desktop") + ' interaktif.</footer>' +
       '</main>';
   }
 

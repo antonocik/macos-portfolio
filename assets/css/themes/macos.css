@@ -1,0 +1,9 @@
+/* macOS-specific tokens for the shared core. */
+:root {
+  --core-panel-radius: 16px;
+  --core-panel-blur: 26px;
+  --core-panel-bg: color-mix(in srgb, var(--win-bg) 88%, transparent);
+  --core-panel-border: color-mix(in srgb, var(--hairline) 82%, transparent);
+  --core-chip-bg: color-mix(in srgb, var(--win-bg) 88%, transparent);
+  --core-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+}

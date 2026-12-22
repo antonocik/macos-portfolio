@@ -31,7 +31,21 @@ window.PORTFOLIO = {
       { value: "45", label: "Repo lainnya" },
       { value: "8", label: "CLI tools" },
       { value: "6", label: "Bahasa" }
-    ]
+    ],
+    recruiter: {
+      headline: "Full-stack developer yang mengubah kerja manual menjadi pipeline yang berjalan sendiri.",
+      summary: "Saya menggabungkan product engineering, otomasi AI, sistem internal, dan kimia komputasi. Fokus saya adalah membangun alur yang jelas: dari masalah operasional, desain solusi, sampai rilis yang bisa dipakai.",
+      roles: ["Full-stack Developer", "AI Product Engineer", "Automation Engineer"],
+      strengths: [
+        "Product engineering end-to-end",
+        "Otomasi AI dan pipeline konten",
+        "Sistem internal dan integrasi data",
+        "Developer tooling dan CLI",
+        "Kimia komputasi dan analisis data"
+      ],
+      lookingFor: "Terbuka untuk peran full-stack, AI product, atau automation engineering — freelance maupun full-time.",
+      updated: "Desember 2026"
+    }
   },
 
   projects: [
@@ -50,6 +64,13 @@ window.PORTFOLIO = {
         "Kalkulator profit dan chat assistant untuk operasional harian.",
         "Konten promo siap pakai; semua modul bekerja tanpa API key."
       ],
+      caseStudy: {
+        problem: "Reseller Shopee harus berpindah-pindah antara riset produk, penulisan listing, hitung profit, dan balas chat. Pekerjaan berulang ini memakan waktu dan mudah terlewat.",
+        constraints: "Harus tetap berguna tanpa API key berbayar, ringan untuk browser, dan cukup sederhana agar bisa dipakai tanpa pelatihan panjang.",
+        approach: "Menyatukan riset, generator listing, kalkulator profit, chat assistant, dan konten promo dalam satu alur. Modul inti dibuat deterministik agar tetap jalan saat model AI tidak tersedia.",
+        impact: "Alur operasional harian reseller menjadi satu tempat: dari riset produk sampai materi promosi siap pakai.",
+        lessons: "Fitur AI paling berguna ketika ditempatkan di alur kerja nyata, bukan sebagai fitur terpisah.",
+      },
       stack: ["JavaScript", "Python", "FastAPI"],
       theme: { from: "#f59e0b", to: "#ea580c", ink: "#fffbeb" },
       glyph: "R",
@@ -70,6 +91,13 @@ window.PORTFOLIO = {
         "Ransomware shield dan network monitor.",
         "Karantina terenkripsi plus antarmuka desktop."
       ],
+      caseStudy: {
+        problem: "Pengguna Windows butuh perlindungan dasar yang bisa dipahami dan dikonfigurasi, tanpa antarmuka keamanan yang rumit.",
+        constraints: "Aplikasi desktop mandiri, harus ringan, dan beberapa modul bergantung pada signature/ClamAV yang tersedia lokal.",
+        approach: "Membangun aplikasi modular: real-time protection, signature & ClamAV scan, ransomware shield, network monitor, karantina terenkripsi, dan UI desktop.",
+        impact: "Lapisan keamanan bisa dinyalakan sesuai kebutuhan, dengan status dan karantina yang terlihat jelas.",
+        lessons: "Keamanan yang baik harus terlihat, bisa dijelaskan, dan tidak menghalangi pekerjaan pengguna.",
+      },
       stack: ["Python", "CustomTkinter", "SQLite"],
       theme: { from: "#10b981", to: "#0d9488", ink: "#ecfdf5" },
       glyph: "AV",
@@ -90,6 +118,13 @@ window.PORTFOLIO = {
         "Galeri hasil generasi dalam satu kanvas.",
         "Tanpa akun dan tanpa build step."
       ],
+      caseStudy: {
+        problem: "Eksperimen AI sering tersebar di banyak tab dan tool, sehingga hasil chat, gambar, dan video sulit dikelola.",
+        constraints: "Tanpa akun, tanpa build step, dan harus berjalan langsung di browser.",
+        approach: "Membuat kanvas kreatif tunggal untuk streaming chat, image generation, klip video WebM, dan galeri hasil.",
+        impact: "Pengguna bisa bereksperimen dan mengarsipkan hasil dalam satu ruang kerja browser.",
+        lessons: "Mengurangi friksi masuk adalah fitur; tool kreatif harus bisa dicoba sebelum meminta komitmen.",
+      },
       stack: ["JavaScript"],
       theme: { from: "#06b6d4", to: "#3b82f6", ink: "#eff6ff" },
       glyph: "N",
@@ -110,6 +145,13 @@ window.PORTFOLIO = {
         "Provider-agnostic: mudah diganti sesuai model.",
         "Bisa berjalan offline tanpa API key."
       ],
+      caseStudy: {
+        problem: "Tim konten butuh format berbeda—blog, caption, email, iklan—tetapi sering harus memakai tool dan prompt yang berbeda.",
+        constraints: "Provider model harus mudah diganti, dan alur harus tetap berfungsi tanpa API key.",
+        approach: "Menyediakan satu API dan UI konten yang provider-agnostic, dengan fallback offline.",
+        impact: "Satu antarmuka untuk beberapa format konten, dengan risiko ketergantungan provider yang lebih rendah.",
+        lessons: "Abstraksi provider yang baik membuat produk AI lebih tahan terhadap perubahan model dan biaya.",
+      },
       stack: ["Python", "FastAPI"],
       theme: { from: "#8b5cf6", to: "#d946ef", ink: "#faf5ff" },
       glyph: "AI",
@@ -130,6 +172,13 @@ window.PORTFOLIO = {
         "Subtitle dan perakitan video dengan ffmpeg.",
         "Satu alur dari ide sampai video jadi."
       ],
+      caseStudy: {
+        problem: "Membuat video dari ide cerita biasanya melibatkan banyak langkah manual: skrip, visual, narasi, subtitle, dan rendering.",
+        constraints: "Pipeline harus bisa merangkai tool yang berbeda dan tetap menghasilkan output yang konsisten.",
+        approach: "Mengotomasi alur ide → skrip LLM → AI art → narasi → subtitle → perakitan ffmpeg.",
+        impact: "Satu ide bisa diproses sampai video siap tayang tanpa berpindah aplikasi.",
+        lessons: "Nilai otomasi video ada di orkestrasi, bukan hanya di satu model generatif.",
+      },
       stack: ["Python", "FastAPI", "ffmpeg"],
       theme: { from: "#ec4899", to: "#f43f5e", ink: "#fff1f2" },
       glyph: "S",
@@ -150,6 +199,13 @@ window.PORTFOLIO = {
         "Caption dan arsip visual otomatis.",
         "Ekspor WebM tanpa login atau API key."
       ],
+      caseStudy: {
+        problem: "Membuat storyboard dan aset visual biasanya butuh beberapa aplikasi dan proses ekspor manual.",
+        constraints: "Harus berjalan di browser, tanpa login, dan tanpa API key.",
+        approach: "Mengubah satu brief menjadi storyboard enam scene, caption, arsip visual, dan ekspor WebM.",
+        impact: "Alur kreatif dari brief ke video pendek bisa diselesaikan dalam satu studio browser.",
+        lessons: "Batasan 'tanpa login' mendorong desain alur yang lebih sederhana dan langsung.",
+      },
       stack: ["TypeScript", "Vite"],
       theme: { from: "#6366f1", to: "#8b5cf6", ink: "#eef2ff" },
       glyph: "L",
@@ -170,6 +226,13 @@ window.PORTFOLIO = {
         "Skrip, humanisasi, dan rendering video.",
         "Penjadwalan publikasi otomatis."
       ],
+      caseStudy: {
+        problem: "Produksi YouTube melibatkan riset tren, strategi, skrip, humanisasi, rendering, dan penjadwalan yang terpisah-pisah.",
+        constraints: "Setiap tahap punya tool dan format data sendiri; pipeline harus bisa dijalankan dari CLI maupun web.",
+        approach: "Membuat orchestrator yang merangkai riset, strategi, copywriting, humanisasi, rendering, dan penjadwalan.",
+        impact: "Produksi konten menjadi satu pipeline yang bisa diulang, bukan rangkaian tugas manual.",
+        lessons: "Orkestrasi yang jelas lebih penting daripada menambah model baru di setiap tahap.",
+      },
       stack: ["Python", "FastAPI"],
       theme: { from: "#ef4444", to: "#f97316", ink: "#fef2f2" },
       glyph: "T",
@@ -190,6 +253,13 @@ window.PORTFOLIO = {
         "Queue display untuk alur pasien.",
         "Permission per modul dan audit log."
       ],
+      caseStudy: {
+        problem: "Operasional rumah sakit membutuhkan alur registrasi, rekam medis, farmasi, billing, dan antrean yang saling terhubung.",
+        constraints: "Data sensitif, hak akses berbeda per peran, dan setiap perubahan harus bisa diaudit.",
+        approach: "Membangun modul registrasi, rekam medis, farmasi, billing, queue display, permission per modul, dan audit log.",
+        impact: "Alur pasien dan administrasi berada dalam satu sistem dengan kontrol akses yang jelas.",
+        lessons: "Sistem internal yang baik harus mendahulukan auditabilitas dan kejelasan peran.",
+      },
       stack: ["PHP", "MySQL", "AdminLTE"],
       theme: { from: "#14b8a6", to: "#0ea5e9", ink: "#ecfeff" },
       glyph: "SI",
@@ -210,6 +280,13 @@ window.PORTFOLIO = {
         "Stok, pembayaran, dan laporan keuangan.",
         "Perubahan stok & kas dalam transaksi database."
       ],
+      caseStudy: {
+        problem: "Pencatatan stok, pembelian, penjualan, pembayaran, dan laporan keuangan sering tersebar dan rawan selisih.",
+        constraints: "Perubahan stok dan kas harus konsisten, sehingga transaksi database menjadi syarat utama.",
+        approach: "Membangun ERP inventori dengan produk, supplier, purchase/sales order, stok, pembayaran, laporan, dan transaksi database.",
+        impact: "Data operasional dan keuangan mengalir dalam satu sistem, dengan risiko selisih yang lebih kecil.",
+        lessons: "Integritas data lebih penting daripada jumlah fitur di dashboard.",
+      },
       stack: ["PHP", "MySQL", "Bootstrap 5"],
       theme: { from: "#3b82f6", to: "#1d4ed8", ink: "#eff6ff" },
       glyph: "ER",
@@ -230,6 +307,13 @@ window.PORTFOLIO = {
         "Breakdown alokasi portofolio.",
         "Trade ticket dengan perhitungan harga rata-rata."
       ],
+      caseStudy: {
+        problem: "Trader butuh melihat posisi, P&L, alokasi, dan simulasi trade tanpa membuka banyak spreadsheet.",
+        constraints: "Antarmuka harus ringan, responsif, dan perhitungan harga rata-rata harus akurat.",
+        approach: "Membangun dashboard Vue 3 + Vite dengan posisi, live P&L, breakdown alokasi, dan trade ticket.",
+        impact: "Keputusan trading bisa diambil dari satu dashboard yang menampilkan konteks portofolio.",
+        lessons: "Di produk finansial, kejelasan angka dan state lebih penting daripada animasi.",
+      },
       stack: ["Vue 3", "Vite"],
       theme: { from: "#22c55e", to: "#10b981", ink: "#f0fdf4" },
       glyph: "M",
@@ -250,6 +334,13 @@ window.PORTFOLIO = {
         "Bloom post-processing real-time.",
         "Interaktif langsung di browser."
       ],
+      caseStudy: {
+        problem: "Eksperimen material dan cahaya di web sering terasa statis atau tidak meyakinkan.",
+        constraints: "Harus real-time di browser dengan WebGL dan tetap interaktif.",
+        approach: "Membuat lampu neon 3D dengan kaca refraktif, filamen spiral, dan bloom post-processing.",
+        impact: "Eksperimen visual yang bisa dijelajahi langsung, bukan hanya gambar diam.",
+        lessons: "Detail material dan pencahayaan menentukan apakah sebuah 3D scene terasa nyata.",
+      },
       stack: ["Three.js", "WebGL"],
       theme: { from: "#a855f7", to: "#6366f1", ink: "#faf5ff" },
       glyph: "3D",
@@ -270,6 +361,13 @@ window.PORTFOLIO = {
         "Riwayat eksperimen tersimpan.",
         "Export reproducible untuk analisis lanjutan."
       ],
+      caseStudy: {
+        problem: "Screening senyawa dalam jumlah besar butuh triage ADMET dan descriptor yang cepat serta reproducible.",
+        constraints: "Dataset besar, riwayat eksperimen harus tersimpan, dan hasil harus bisa diekspor untuk analisis lanjutan.",
+        approach: "Membangun console screening dengan ADMET/descriptor triage, riwayat eksperimen, dan export reproducible; menghubungkan pipeline kimia komputasi ke web.",
+        impact: "Screening 1.346 senyawa dapat dilakukan dalam alur yang tercatat dan bisa diulang.",
+        lessons: "Tool sains komputasi harus mengutamakan reproducibility, bukan hanya kecepatan.",
+      },
       stack: ["Python", "FastAPI", "React", "RDKit"],
       theme: { from: "#0ea5e9", to: "#06b6d4", ink: "#ecfeff" },
       glyph: "C",
@@ -290,6 +388,13 @@ window.PORTFOLIO = {
         "Monetisasi kreator dan DM real-time.",
         "Satu monorepo untuk web dan mobile."
       ],
+      caseStudy: {
+        problem: "Kreator membutuhkan rumah untuk microblog, galeri, video, live streaming, dan interaksi audiens tanpa berpindah platform.",
+        constraints: "Harus self-hosted, mendukung web dan mobile, serta menangani real-time dan monetisasi.",
+        approach: "Membangun monorepo Next.js, Expo, Fastify, dan Prisma untuk microblog, galeri, video, live, monetisasi, dan DM real-time.",
+        impact: "Ekosistem sosial yang bisa dimiliki sendiri, dengan pengalaman web dan mobile yang terhubung.",
+        lessons: "Produk sosial menuntut konsistensi data dan real-time di banyak permukaan sekaligus.",
+      },
       stack: ["Next.js", "Expo", "Fastify", "Prisma"],
       theme: { from: "#f43f5e", to: "#ec4899", ink: "#fff1f2" },
       glyph: "S",
@@ -310,6 +415,13 @@ window.PORTFOLIO = {
         "Cek dependency rentan sebelum push.",
         "Berjalan lokal, tanpa mengirim kode ke server."
       ],
+      caseStudy: {
+        problem: "Secret dan pola berisiko sering baru diketahui setelah kode ter-push, saat sudah terlambat.",
+        constraints: "Harus berjalan lokal, cepat, dan tidak mengirim kode ke server pihak ketiga.",
+        approach: "Membuat tool TypeScript/npm yang memindai git diff untuk secret, pola berisiko, dan dependency rentan sebelum push.",
+        impact: "Pemeriksaan keamanan menjadi bagian dari alur lokal sebelum perubahan meninggalkan mesin developer.",
+        lessons: "Developer tool yang baik masuk ke alur yang sudah ada, bukan menambah langkah baru yang mudah dilewati.",
+      },
       stack: ["TypeScript", "npm"],
       theme: { from: "#f59e0b", to: "#d97706", ink: "#fffbeb" },
       glyph: "LD",

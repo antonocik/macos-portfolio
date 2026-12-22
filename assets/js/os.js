@@ -530,6 +530,7 @@ window.OS = (function () {
         { sep: true },
         { label: "Pengaturan Sistem…", action: "settings" },
         { label: "Spotlight…", key: "⌘Space", action: "spotlight" },
+        { label: "Mode Rekruter", action: "recruiter" },
         { sep: true },
         { label: "Kunci Layar", key: "⌃⌘Q", action: "lock" },
         { label: "Mulai Ulang…", action: "restart" },
@@ -575,6 +576,7 @@ window.OS = (function () {
         { label: "Tutup Semua Jendela", action: "close-all" }
       ],
       help: [
+        { label: "Mode Rekruter", action: "recruiter" },
         { label: "Pintasan Keyboard", key: "?", action: "shortcuts" },
         { sep: true },
         { label: "Tentang Antono", action: "open-about" },
@@ -654,7 +656,8 @@ window.OS = (function () {
       case "open-contact": openApp("finder", { section: "contact" }); break;
       case "open-cv": openApp("resume"); break;
       case "open-terminal": openApp("terminal"); break;
-      case "shortcuts": if (window.PortfolioEnhancements) window.PortfolioEnhancements.openShortcuts(); break;
+      case "shortcuts": if (window.PortfolioCore) window.PortfolioCore.openShortcuts(); break;
+      case "recruiter": if (window.PortfolioCore) window.PortfolioCore.openRecruiter(); break;
       case "copy-email": copy(P.profile.email, "Email"); break;
       case "copy-website": copy(P.profile.website, "Website"); break;
       case "toggle-theme": setTheme(resolvedTheme() === "dark" ? "light" : "dark"); break;
@@ -712,10 +715,14 @@ window.OS = (function () {
       kind: "Bagian", title: s.label, sub: "Finder", lineIcon: s.icon,
       run: () => openApp("finder", { section: s.id })
     }));
-    P.projects.forEach((p) => items.push({
-      kind: "Proyek", title: p.name, sub: p.tagline, icon: "app-project",
-      run: () => openApp("project", { id: p.id })
-    }));
+    P.projects.forEach((p) => {
+      const caseText = p.caseStudy ? Object.keys(p.caseStudy).map((k) => p.caseStudy[k]).join(" ") : "";
+      items.push({
+        kind: "Proyek", title: p.name, sub: p.tagline, icon: "app-project",
+        searchText: [p.name, p.tagline, p.year, p.stack.join(" "), caseText].join(" "),
+        run: () => openApp("project", { id: p.id })
+      });
+    });
     P.notes.forEach((n) => items.push({
       kind: "Catatan", title: n.title, sub: "Catatan", icon: "app-notes",
       run: () => openApp("notes", { noteId: n.id })
@@ -728,13 +735,20 @@ window.OS = (function () {
       kind: "Kontak", title: P.profile.email, sub: "Kirim email", lineIcon: "mail",
       run: () => { window.location.href = "mailto:" + P.profile.email; }
     });
+    if (window.PortfolioCore && window.PortfolioCore.searchItems) {
+      items.push.apply(items, window.PortfolioCore.searchItems());
+    }
     return items;
   }
 
   function renderSpotlight(query) {
-    const q = query.trim().toLowerCase();
+    const raw = query.trim().toLowerCase();
+    const commandMode = raw.charAt(0) === ">";
+    const q = commandMode ? raw.slice(1).trim() : raw;
     const all = spotlightItems();
-    state.spotResults = (q ? all.filter((i) => (i.title + " " + i.sub + " " + i.kind).toLowerCase().includes(q)) : all).slice(0, 12);
+    let list = q ? all.filter((i) => ((i.searchText || "") + " " + i.title + " " + i.sub + " " + i.kind).toLowerCase().includes(q)) : all;
+    if (commandMode) list = list.filter((i) => i.kind === "Aksi");
+    state.spotResults = list.slice(0, 14);
     state.spotSel = 0;
     const wrap = $("#spotlight-results");
     if (!state.spotResults.length) {
@@ -768,14 +782,14 @@ window.OS = (function () {
     item.run();
   }
 
-  function openSpotlight() {
+  function openSpotlight(query) {
     closeMenus();
     closeControl();
     const el = $("#spotlight");
     el.hidden = false;
     const field = $("#spotlight-field");
-    field.value = "";
-    renderSpotlight("");
+    field.value = typeof query === "string" ? query : "";
+    renderSpotlight(field.value);
     setTimeout(() => field.focus(), 30);
   }
 

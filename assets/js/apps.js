@@ -250,6 +250,25 @@
   /* ------------------------------------------------------------
      Project detail
      ------------------------------------------------------------ */
+  function caseStudyHTML(p) {
+    const cs = p.caseStudy;
+    if (!cs) return "";
+    return '' +
+      '<div class="pd-case">' +
+        '<div class="pd-case-head">' +
+          '<span class="pd-case-kicker">Studi kasus</span>' +
+          '<h3>Dari masalah ke dampak</h3>' +
+        '</div>' +
+        '<div class="pd-case-grid">' +
+          '<div class="pd-case-item"><small>Masalah</small><p>' + esc(cs.problem) + '</p></div>' +
+          '<div class="pd-case-item"><small>Batasan</small><p>' + esc(cs.constraints) + '</p></div>' +
+          '<div class="pd-case-item"><small>Pendekatan</small><p>' + esc(cs.approach) + '</p></div>' +
+          '<div class="pd-case-item"><small>Dampak</small><p>' + esc(cs.impact) + '</p></div>' +
+        '</div>' +
+        '<div class="pd-case-lesson"><b>Pelajaran</b><p>' + esc(cs.lessons) + '</p></div>' +
+      '</div>';
+  }
+
   function renderProject(payload) {
     const p = project(payload && payload.id) || P.projects[0];
     return '' +
@@ -273,6 +292,7 @@
             '<div><h3>Yang saya kerjakan</h3><ul class="pd-highlights">' +
               p.highlights.map((t) => '<li>' + icon("check") + '<span>' + esc(t) + '</span></li>').join("") +
             '</ul></div>' +
+            caseStudyHTML(p) +
             '<div><h3>Teknologi</h3><div class="chips">' +
               p.stack.map((t) => '<span class="chip accent">' + esc(t) + '</span>').join("") +
             '</div></div>' +
@@ -373,6 +393,9 @@
             termRow("contact", "Info kontak"),
             termRow("social", "Tautan"),
             termRow("open &lt;x&gt;", "Buka aplikasi atau proyek"),
+            termRow("recruiter", "Buka mode rekruter"),
+            termRow("cv", "Buka CV siap cetak"),
+            termRow("search &lt;q&gt;", "Cari proyek, skill, atau aksi"),
             termRow("ls", "Isi direktori"),
             termRow("neofetch", "Info sistem"),
             termRow("theme &lt;x&gt;", "light / dark / system"),
@@ -396,12 +419,31 @@
             print('<span class="term-dim">  ' + esc(g.items.map((s) => typeof s === "string" ? s : s.name).join(" · ")) + '</span>');
           });
           break;
-        case "projects":
-          print('<span class="term-yellow">Proyek:</span>');
-          P.projects.forEach((p, i) => {
+        case "projects": {
+          const q = arg.toLowerCase().replace(/^--filter=/, "");
+          const list = P.projects.filter((p) => !q || (p.name + " " + p.tagline + " " + p.year + " " + p.stack.join(" ")).toLowerCase().includes(q));
+          print('<span class="term-yellow">Proyek' + (q ? ' · filter "' + esc(q) + '"' : "") + ':</span>');
+          list.forEach((p, i) => {
             print('  <span class="term-cyan">' + (i + 1) + ". " + esc(p.id) + '</span>  ' + esc(p.name) + ' <span class="term-dim">— ' + esc(p.tagline) + '</span>');
           });
+          if (!list.length) print('<span class="term-dim">Tidak ada yang cocok.</span>');
           print('<span class="term-dim">Buka dengan: open &lt;id&gt; (contoh: open reselai)</span>');
+          break;
+        }
+        case "recruiter":
+          print('Membuka mode rekruter…');
+          if (window.PortfolioCore) window.PortfolioCore.openRecruiter();
+          else print('<span class="term-red">Mode rekruter belum siap.</span>');
+          break;
+        case "cv":
+          print('Membuka CV…');
+          if (window.OS) window.OS.openApp("resume");
+          else window.location.href = "cv.html";
+          break;
+        case "search":
+          if (!arg) { print('<span class="term-red">Pakai: search &lt;kata kunci&gt;</span>'); break; }
+          print('Mencari <span class="term-cyan">' + esc(arg) + '</span>…');
+          if (window.OS && window.OS.openSpotlight) window.OS.openSpotlight(arg);
           break;
         case "experience":
           P.experience.forEach((e) => {
@@ -899,6 +941,10 @@
           '<button class="welcome-link" data-open-app="resume">' +
             '<span class="w-ic">' + appIcon("preview") + '</span>' +
             '<span><b>Baca CV</b><span>Ringkasan fokus & keahlian</span></span>' + icon("chev-right") +
+          '</button>' +
+          '<button class="welcome-link" data-recruiter-open>' +
+            '<span class="w-ic">' + appIcon("about") + '</span>' +
+            '<span><b>Mode Rekruter</b><span>Ringkasan cepat untuk HR &amp; hiring manager</span></span>' + icon("chev-right") +
           '</button>' +
         '</div>' +
         '<div class="welcome-foot">Tips: tekan ⌘/Ctrl + Space untuk Spotlight, atau klik kanan desktop untuk opsi cepat.</div>' +

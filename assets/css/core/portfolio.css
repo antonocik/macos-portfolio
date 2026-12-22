@@ -1,0 +1,1047 @@
+/* Shared portfolio upgrades: project filters, project navigation, shortcuts. */
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 14px;
+}
+
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--win-bg) 88%, transparent);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pf-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--hairline));
+  color: var(--text);
+}
+
+.pf-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pf-chip-count {
+  opacity: 0.68;
+  font-size: 10.5px;
+}
+
+.project-empty {
+  margin: 18px 0 6px;
+  padding: 22px 16px;
+  border: 1px dashed var(--hairline);
+  border-radius: 10px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.proj-card[hidden] {
+  display: none !important;
+}
+
+.pd-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-top: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--win-bg) 92%, transparent);
+}
+
+.pd-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.pd-nav-btn:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--hairline));
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.pd-nav-count {
+  margin: 0 auto;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pd-nav-share {
+  color: var(--accent);
+}
+
+.shortcuts-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.shortcuts-overlay[hidden] {
+  display: none !important;
+}
+
+.shortcuts-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.46);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.shortcuts-panel {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: min(620px, 86vh);
+  overflow: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--win-bg);
+  color: var(--text);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+}
+
+.shortcuts-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.shortcuts-head h2 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+}
+
+.shortcuts-head p {
+  margin: 5px 0 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.shortcuts-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.shortcuts-close:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.shortcuts-list {
+  padding: 8px 20px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 12.5px;
+}
+
+.shortcut-row:last-child {
+  border-bottom: 0;
+}
+
+.shortcut-keys {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.shortcut-keys kbd {
+  min-width: 22px;
+  padding: 2px 6px;
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  color: var(--text);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.shortcut-keys span {
+  color: var(--text-3, var(--text-2));
+  font-size: 10px;
+}
+
+.shortcuts-foot {
+  padding: 10px 20px 14px;
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+body.shortcuts-open {
+  overflow: hidden;
+}
+
+@media (max-width: 620px) {
+  .pd-nav-count {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  .shortcuts-overlay {
+    padding: 14px;
+  }
+}
+
+/* ------------------------------------------------------------
+   Recruiter mode
+   ------------------------------------------------------------ */
+.recruiter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.recruiter-overlay[hidden] {
+  display: none !important;
+}
+
+.recruiter-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.recruiter-panel {
+  position: relative;
+  width: min(1120px, 100%);
+  max-height: min(92vh, 1040px);
+  overflow: auto;
+  border: 1px solid var(--core-panel-border);
+  border-radius: var(--core-panel-radius);
+  background: var(--win-bg);
+  color: var(--text);
+  box-shadow: var(--core-shadow);
+  scroll-behavior: smooth;
+}
+
+body.recruiter-open {
+  overflow: hidden;
+}
+
+.recruiter-shell {
+  min-height: 100%;
+}
+
+.recruiter-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--core-panel-border);
+  background: color-mix(in srgb, var(--win-bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(var(--core-panel-blur));
+  backdrop-filter: blur(var(--core-panel-blur));
+}
+
+.recruiter-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.recruiter-avatar {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #111));
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  background-size: cover;
+  background-position: center;
+}
+
+.recruiter-kicker,
+.recruiter-eyebrow {
+  display: block;
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.recruiter-brand h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+
+.recruiter-brand p {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.recruiter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.recruiter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--core-panel-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.recruiter-btn:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--core-panel-border));
+}
+
+.recruiter-close {
+  width: 32px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.recruiter-main {
+  padding: 30px 32px 18px;
+}
+
+.recruiter-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.75fr);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--core-panel-border);
+}
+
+.recruiter-hero h2 {
+  max-width: 680px;
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3.1vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.recruiter-summary {
+  max-width: 700px;
+  margin: 0 0 16px;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.recruiter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
+.recruiter-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.recruiter-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.recruiter-roles {
+  margin-top: 14px;
+}
+
+.recruiter-side {
+  padding: 18px;
+  border: 1px solid var(--core-panel-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.recruiter-side h3 {
+  margin: 0 0 7px;
+  font-size: 13px;
+}
+
+.recruiter-side p {
+  margin: 0 0 14px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.recruiter-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.recruiter-stat {
+  padding: 10px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--win-bg) 80%, transparent);
+  border: 1px solid var(--core-panel-border);
+}
+
+.recruiter-stat b {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+
+.recruiter-stat span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: 10px;
+}
+
+.recruiter-section {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--core-panel-border);
+}
+
+.recruiter-section:last-child {
+  border-bottom: 0;
+}
+
+.recruiter-section h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+
+.recruiter-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.recruiter-section-head h2 {
+  margin-bottom: 0;
+}
+
+.recruiter-text-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.recruiter-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.recruiter-project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--core-panel-border);
+  border-top: 4px solid var(--c1, var(--accent));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+}
+
+.recruiter-project-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+}
+
+.recruiter-project-glyph {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--c1), var(--c2));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.recruiter-project h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.recruiter-project-head p {
+  margin: 1px 0 0;
+  color: var(--text-2);
+  font-size: 10.5px;
+}
+
+.recruiter-project-problem,
+.recruiter-project-impact {
+  margin: 0 0 8px;
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.recruiter-project-impact {
+  color: var(--text);
+}
+
+.recruiter-project .chips {
+  margin-top: auto;
+  gap: 4px;
+}
+
+.recruiter-project .chip {
+  font-size: 9.5px;
+  padding: 2px 6px;
+}
+
+.recruiter-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.recruiter-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.recruiter-columns .recruiter-section {
+  padding-bottom: 22px;
+}
+
+.recruiter-strengths {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recruiter-strengths li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--text-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.recruiter-strengths .ic {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.recruiter-exp {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--core-panel-border);
+}
+
+.recruiter-exp:last-child {
+  border-bottom: 0;
+}
+
+.recruiter-exp-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+}
+
+.recruiter-exp-top span {
+  flex: none;
+  color: var(--text-2);
+  font-size: 10px;
+}
+
+.recruiter-exp-sub {
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.recruiter-exp p {
+  margin: 5px 0 0;
+  color: var(--text-2);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.recruiter-skill {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--core-panel-border);
+}
+
+.recruiter-skill:last-child {
+  border-bottom: 0;
+}
+
+.recruiter-skill h3 {
+  margin: 0 0 2px;
+  font-size: 11.5px;
+}
+
+.recruiter-skill p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.recruiter-contact {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0 10px;
+}
+
+.recruiter-contact h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.recruiter-contact p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
+.recruiter-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.recruiter-social {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 1px solid var(--core-panel-border);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 10.5px;
+}
+
+.recruiter-social small {
+  display: block;
+  color: var(--text-2);
+  font-size: 9px;
+}
+
+.recruiter-foot {
+  padding: 12px 32px 18px;
+  border-top: 1px solid var(--core-panel-border);
+  color: var(--text-2);
+  font-size: 10.5px;
+}
+
+.recruiter-foot button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.recruiter-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 300;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 13px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+.mb-recruiter {
+  gap: 5px;
+  padding-inline: 8px;
+}
+
+.mb-recruiter span {
+  font-size: 11px;
+}
+
+/* ------------------------------------------------------------
+   Accessibility
+   ------------------------------------------------------------ */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 6000;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 12px/1.2 var(--sans, system-ui, sans-serif);
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 140ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 85%, #fff);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .recruiter-overlay {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .recruiter-panel {
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .recruiter-top {
+    padding: 13px 16px;
+  }
+
+  .recruiter-brand h1 {
+    font-size: 20px;
+  }
+
+  .recruiter-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .recruiter-main {
+    padding: 20px 16px 12px;
+  }
+
+  .recruiter-hero,
+  .recruiter-columns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .recruiter-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .recruiter-contact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recruiter-foot {
+    padding: 12px 16px 18px;
+  }
+
+  .recruiter-fab {
+    bottom: 14px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body > *:not(#recruiter-mode) {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .recruiter-overlay {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  .recruiter-backdrop,
+  .recruiter-actions,
+  .recruiter-cta,
+  .recruiter-project-actions,
+  .recruiter-text-btn,
+  .recruiter-foot,
+  .recruiter-fab,
+  .skip-link {
+    display: none !important;
+  }
+
+  .recruiter-panel {
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .recruiter-main {
+    padding: 0 !important;
+  }
+
+  .recruiter-top {
+    position: static !important;
+    border-bottom: 1px solid #ddd !important;
+    background: #fff !important;
+    padding: 0 0 12px !important;
+  }
+
+  .recruiter-kicker,
+  .recruiter-eyebrow,
+  .recruiter-exp-sub {
+    color: #555 !important;
+  }
+
+  .recruiter-summary,
+  .recruiter-meta,
+  .recruiter-project-problem,
+  .recruiter-project-head p,
+  .recruiter-exp p,
+  .recruiter-skill p,
+  .recruiter-side p,
+  .recruiter-stat span {
+    color: #444 !important;
+  }
+
+  .recruiter-side,
+  .recruiter-project,
+  .recruiter-stat {
+    background: #fff !important;
+    border-color: #ddd !important;
+  }
+
+  .recruiter-projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .recruiter-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .recruiter-section {
+    break-inside: avoid;
+  }
+}
+
+/* ------------------------------------------------------------
+   Case study blocks inside project detail
+   ------------------------------------------------------------ */
+.pd-case {
+  margin: 2px 0 18px;
+  padding: 16px;
+  border: 1px solid var(--core-panel-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+}
+
+.pd-case-head {
+  margin-bottom: 12px;
+}
+
+.pd-case-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pd-case-head h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.pd-case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pd-case-item {
+  padding: 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--win-bg) 76%, transparent);
+  border: 1px solid var(--core-panel-border);
+}
+
+.pd-case-item small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pd-case-item p,
+.pd-case-lesson p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.pd-case-lesson {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--core-panel-border);
+}
+
+.pd-case-lesson b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 700px) {
+  .pd-case-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Crawlable but visually hidden summary. */
+.seo-fallback {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.recruiter-panel:focus,
+.recruiter-panel:focus-visible,
+.shortcuts-panel:focus,
+.shortcuts-panel:focus-visible {
+  outline: none;
+}
