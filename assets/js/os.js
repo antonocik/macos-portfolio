@@ -13,23 +13,23 @@ window.OS = (function () {
   const appIcon = (name, cls) =>
     '<svg class="' + (cls || "") + '" viewBox="0 0 64 64" aria-hidden="true"><use href="#app-' + String(name).replace(/^app-/, "") + '"></use></svg>';
 
-  const STORE_KEY = "antonoos.settings.v1";
-  const DEFAULTS = { theme: "light", wallpaper: "wp-aurora", dockSize: 52, accent: "#0a84ff", magnify: true };
+  const STORE_KEY = "antonoos.settings.v2";
+  const DEFAULTS = { theme: "dark", wallpaper: "wp-noble", dockSize: 48, accent: "#e95420", magnify: false };
   const WALLPAPERS = [
-    { id: "wp-aurora", name: "Aurora" },
-    { id: "wp-sonoma", name: "Sonoma" },
-    { id: "wp-ventura", name: "Ventura" },
+    { id: "wp-noble", name: "Noble" },
+    { id: "wp-jammy", name: "Jammy" },
+    { id: "wp-ubuntu", name: "Ubuntu" },
     { id: "wp-graphite", name: "Grafit" },
     { id: "wp-dawn", name: "Fajar" }
   ];
   const DOCK_ITEMS = [
-    { app: "finder", label: "Finder" },
+    { app: "finder", label: "Berkas" },
     { app: "mail", label: "Mail" },
     { app: "notes", label: "Catatan" },
     { app: "photos", label: "Foto" },
     { app: "terminal", label: "Terminal" },
     { app: "resume", label: "CV" },
-    { app: "settings", label: "Pengaturan Sistem" }
+    { app: "settings", label: "Pengaturan" }
   ];
   const DESKTOP_ICONS = [
     { app: "finder", section: "projects", label: "Proyek", icon: "app-folder" },
@@ -65,7 +65,7 @@ window.OS = (function () {
       state.wallpaper = WALLPAPERS.some((w) => w.id === saved.wallpaper) ? saved.wallpaper : DEFAULTS.wallpaper;
       state.dockSize = Number(saved.dockSize) >= 40 && Number(saved.dockSize) <= 68 ? Number(saved.dockSize) : DEFAULTS.dockSize;
       state.accent = typeof saved.accent === "string" ? saved.accent : DEFAULTS.accent;
-      state.magnify = saved.magnify !== false;
+      state.magnify = saved.magnify === true;
     } catch (err) {
       Object.assign(state, DEFAULTS);
     }
@@ -173,6 +173,10 @@ window.OS = (function () {
     const dock = $("#dock");
     dock.innerHTML = DOCK_ITEMS.map(dockItemHTML).join("") +
       '<div class="dock-sep"></div>' +
+      '<button class="dock-item" data-action="apps" aria-label="Tampilkan aplikasi">' +
+        '<span class="dock-ico dock-grid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-app-grid"></use></svg></span>' +
+        '<span class="dock-tip">Aplikasi</span>' +
+      '</button>' +
       '<button class="dock-item" data-app="trash" aria-label="Sampah">' +
         '<span class="dock-ico">' + appIcon("trash") + '</span>' +
         '<span class="dock-tip">Sampah</span>' +
@@ -182,7 +186,7 @@ window.OS = (function () {
   function updateDock() {
     $$(".dock-item").forEach((item) => {
       const key = item.dataset.app;
-      if (key === "trash") return;
+      if (!key || key === "trash") return;
       const wins = Array.from(state.windows.values()).filter((w) => dockKeyFor(w.appId) === key);
       item.classList.toggle("running", wins.length > 0);
       item.classList.toggle("active", wins.some((w) => w.id === state.activeId));
@@ -214,18 +218,18 @@ window.OS = (function () {
     dock.addEventListener("pointerenter", () => {
       dockCenters = $$(".dock-item", dock).map((item) => {
         const r = item.getBoundingClientRect();
-        return r.left + r.width / 2;
+        return r.top + r.height / 2;
       });
     });
 
     dock.addEventListener("pointermove", (e) => {
       if (!state.magnify || !dockCenters) return;
       $$(".dock-item", dock).forEach((item, i) => {
-        const d = Math.abs(e.clientX - dockCenters[i]);
-        const f = Math.exp(-Math.pow(d / 74, 2));
-        const scale = 1 + 0.58 * f;
+        const d = Math.abs(e.clientY - dockCenters[i]);
+        const f = Math.exp(-Math.pow(d / 62, 2));
+        const scale = 1 + 0.24 * f;
         item.style.setProperty("--s", scale.toFixed(3));
-        item.style.setProperty("--ty", (-12 * f).toFixed(1) + "px");
+        item.style.setProperty("--ty", "0px");
         item.style.setProperty("--inv", (1 / scale).toFixed(3));
       });
     });
@@ -235,6 +239,7 @@ window.OS = (function () {
     dock.addEventListener("click", (e) => {
       const item = e.target.closest(".dock-item");
       if (!item) return;
+      if (item.dataset.action === "apps") { openSpotlight(); return; }
       const key = item.dataset.app;
       if (key === "trash") {
         toast("Sampah kosong. Tidak ada yang perlu dihapus.", null);
@@ -320,12 +325,12 @@ window.OS = (function () {
     el.style.zIndex = String(++state.z);
     el.innerHTML =
       '<div class="win-titlebar">' +
-        '<div class="traffic">' +
-          '<button class="tl tl-close" data-win="close" aria-label="Tutup"><span>✕</span></button>' +
-          '<button class="tl tl-min" data-win="min" aria-label="Perkecil"><span>−</span></button>' +
-          '<button class="tl tl-zoom" data-win="zoom" aria-label="Perbesar"><span>+</span></button>' +
-        '</div>' +
         '<div class="win-title">' + esc(title) + '</div>' +
+        '<div class="traffic">' +
+          '<button class="tl tl-min" data-win="min" aria-label="Perkecil"><span>−</span></button>' +
+          '<button class="tl tl-zoom" data-win="zoom" aria-label="Perbesar"><span>□</span></button>' +
+          '<button class="tl tl-close" data-win="close" aria-label="Tutup"><span>✕</span></button>' +
+        '</div>' +
       '</div>' +
       '<div class="win-body"></div>' +
       (app.resizable === false ? "" : '<div class="win-resize" aria-hidden="true"></div>');
@@ -515,7 +520,7 @@ window.OS = (function () {
 
   function updateMenubarApp(name) {
     const el = $("#mb-appname");
-    if (el) el.textContent = name || "Finder";
+    if (el) el.textContent = name || "Berkas";
   }
 
   /* ------------------------------------------------------------
@@ -526,32 +531,32 @@ window.OS = (function () {
     const dark = resolvedTheme() === "dark";
     return {
       apple: [
-        { label: "Tentang Mac Ini", action: "about-mac" },
+        { label: "Tentang Sistem", action: "about-mac" },
         { sep: true },
-        { label: "Pengaturan Sistem…", action: "settings" },
-        { label: "Spotlight…", key: "⌘Space", action: "spotlight" },
+        { label: "Pengaturan…", action: "settings" },
+        { label: "Activities…", key: "Ctrl Space", action: "spotlight" },
         { sep: true },
-        { label: "Kunci Layar", key: "⌃⌘Q", action: "lock" },
+        { label: "Kunci Layar", key: "Super L", action: "lock" },
         { label: "Mulai Ulang…", action: "restart" },
         { label: "Matikan…", action: "shutdown" }
       ],
       app: [
-        { label: "Tentang " + (active ? active.app.name : "Finder"), action: "open-about" },
+        { label: "Tentang " + (active ? active.app.name : "Berkas"), action: "open-about" },
         { sep: true },
-        { label: "Tutup Jendela", key: "⌘W", action: "close", disabled: !active },
-        { label: "Perkecil", key: "⌘M", action: "minimize", disabled: !active }
+        { label: "Tutup Jendela", key: "Ctrl W", action: "close", disabled: !active },
+        { label: "Perkecil", key: "Ctrl M", action: "minimize", disabled: !active }
       ],
       file: [
-        { label: "Jendela Baru", key: "⌘N", action: "new-window" },
+        { label: "Jendela Baru", key: "Ctrl N", action: "new-window" },
         { label: "Buka CV", action: "open-cv" },
         { sep: true },
-        { label: "Tutup", key: "⌘W", action: "close", disabled: !active }
+        { label: "Tutup", key: "Ctrl W", action: "close", disabled: !active }
       ],
       edit: [
         { label: "Salin Email", action: "copy-email" },
         { label: "Salin Website", action: "copy-website" },
         { sep: true },
-        { label: "Pilih Semua", key: "⌘A", disabled: true }
+        { label: "Pilih Semua", key: "Ctrl A", disabled: true }
       ],
       view: [
         { label: "Mode Gelap", action: "toggle-theme", check: dark },
@@ -569,7 +574,7 @@ window.OS = (function () {
         { label: "CV", action: "open-cv" }
       ],
       window: [
-        { label: "Perkecil", key: "⌘M", action: "minimize", disabled: !active },
+        { label: "Perkecil", key: "Ctrl M", action: "minimize", disabled: !active },
         { label: "Zoom", action: "zoom", disabled: !active },
         { sep: true },
         { label: "Tutup Semua Jendela", action: "close-all" }
@@ -620,7 +625,8 @@ window.OS = (function () {
   }
 
   function bindMenubar() {
-    $("#mb-apple").addEventListener("click", (e) => { e.stopPropagation(); openMenu("apple", e.currentTarget); });
+    $("#mb-apple").addEventListener("click", (e) => { e.stopPropagation(); openSpotlight(); });
+    $("#mb-apple").addEventListener("contextmenu", (e) => { e.preventDefault(); e.stopPropagation(); openMenu("apple", e.currentTarget); });
     $("#mb-appname").addEventListener("click", (e) => { e.stopPropagation(); openMenu("app", e.currentTarget); });
     $$("#menubar [data-menu]").forEach((btn) => {
       btn.addEventListener("click", (e) => { e.stopPropagation(); openMenu(btn.dataset.menu, btn); });
@@ -676,8 +682,8 @@ window.OS = (function () {
   function startClock() {
     const tick = () => {
       const now = new Date();
-      const time = pad(now.getHours()) + "." + pad(now.getMinutes());
-      const shortDate = now.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
+      const time = pad(now.getHours()) + ":" + pad(now.getMinutes());
+      const shortDate = now.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" }).replace(",", "");
       const longDate = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" });
       setText("#clock-time", time);
       setText("#clock-date", shortDate);
@@ -703,10 +709,10 @@ window.OS = (function () {
         run: () => openApp(id)
       });
     });
-    items.push({ kind: "Aplikasi", title: "Tentang Mac Ini", sub: "Info sistem", icon: "app-about", run: () => openApp("aboutmac") });
+    items.push({ kind: "Aplikasi", title: "Tentang Sistem", sub: "Info sistem", icon: "app-about", run: () => openApp("aboutmac") });
 
     window.UI.SECTIONS.forEach((s) => items.push({
-      kind: "Bagian", title: s.label, sub: "Finder", lineIcon: s.icon,
+      kind: "Bagian", title: s.label, sub: "Berkas", lineIcon: s.icon,
       run: () => openApp("finder", { section: s.id })
     }));
     P.projects.forEach((p) => items.push({
@@ -830,7 +836,7 @@ window.OS = (function () {
 
   function bindControlCenter() {
     const cc = $("#control-center");
-    ["wifi", "bt", "airdrop"].forEach((key) => {
+    ["wifi", "bt"].forEach((key) => {
       const btn = $('[data-toggle="' + key + '"]', cc);
       if (btn) btn.classList.add("on");
     });
@@ -847,6 +853,12 @@ window.OS = (function () {
       if (e.target.closest("#cc-settings")) {
         closeControl();
         openApp("settings");
+        return;
+      }
+      const ccAction = e.target.closest("[data-cc-action]");
+      if (ccAction) {
+        closeControl();
+        handleAction(ccAction.dataset.ccAction);
       }
     });
     $$(".cc-slider input", cc).forEach((input) => {

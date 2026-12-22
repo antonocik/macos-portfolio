@@ -1,6 +1,6 @@
 /* ============================================================
    Aplikasi portofolio: Finder, Proyek, Terminal, Mail, Catatan,
-   Foto, CV, Pengaturan, Selamat Datang, Tentang Mac.
+   Foto, CV, Pengaturan, Selamat Datang, Tentang Sistem.
    ============================================================ */
 (function () {
   const P = window.PORTFOLIO;
@@ -228,7 +228,7 @@
         b.classList.toggle("active", b.dataset.section === section)
       );
       content.scrollTop = 0;
-      win.title = "Finder — " + sectionTitle(section);
+      win.title = "Berkas — " + sectionTitle(section);
       if (window.OS) window.OS.setWindowTitle(win.id, win.title);
     }
 
@@ -324,22 +324,22 @@
 
     function boot() {
       const now = new Date();
-      print('<span class="term-dim">Last login: ' + esc(now.toLocaleString("id-ID")) + ' on ttys001</span>');
-      print('<span class="term-green">Antono OS 1.0</span> <span class="term-dim">(Web Edition) · portofolio interaktif</span>');
+      print('<span class="term-dim">Last login: ' + esc(now.toLocaleString("id-ID")) + ' on pts/0</span>');
+      print('<span class="term-green">Abook OS 24.04 LTS</span> <span class="term-dim">(Web Edition) · portofolio interaktif</span>');
       print('Ketik <span class="term-cyan">help</span> untuk daftar perintah, atau <span class="term-cyan">open projects</span>.');
       print("&nbsp;");
     }
 
     function neofetch() {
       const info = [
-        '<span class="term-green">antono@portfolio</span>',
+        '<span class="term-green">antono@abook</span>',
         '<span class="term-dim">----------------</span>',
-        '<span class="term-cyan">OS</span>: Antono OS 1.0 (Web Edition)',
+        '<span class="term-cyan">OS</span>: Ubuntu 24.04 LTS (Web Edition)',
         '<span class="term-cyan">Host</span>: Abook Pro (14-inch)',
         '<span class="term-cyan">Kernel</span>: HTML/CSS/JS',
         '<span class="term-cyan">Shell</span>: zsh 5.9',
-        '<span class="term-cyan">DE</span>: Aqua',
-        '<span class="term-cyan">Terminal</span>: Portfolio Terminal',
+        '<span class="term-cyan">DE</span>: GNOME 46 (Wayland)',
+        '<span class="term-cyan">Terminal</span>: GNOME Terminal',
         '<span class="term-cyan">CPU</span>: Portfolio M3 Pro',
         '<span class="term-cyan">Memory</span>: 16 GB'
       ];
@@ -352,7 +352,7 @@
 
     function run(raw) {
       const cmd = raw.trim();
-      print('<span class="term-green">antono@portfolio</span> <span class="term-blue">~</span> % <span class="term-bold">' + esc(cmd) + '</span>');
+      print('<span class="term-green">antono@abook</span> <span class="term-blue">~</span> $ <span class="term-bold">' + esc(cmd) + '</span>');
       if (!cmd) return;
       history.push(cmd);
       hIndex = history.length;
@@ -722,12 +722,12 @@
      Settings
      ------------------------------------------------------------ */
   const ACCENTS = [
-    { color: "#0a84ff", name: "Biru" },
-    { color: "#bf5af2", name: "Ungu" },
-    { color: "#ff375f", name: "Merah" },
-    { color: "#ff9f0a", name: "Jingga" },
-    { color: "#30d158", name: "Hijau" },
-    { color: "#64d2ff", name: "Langit" }
+    { color: "#e95420", name: "Oranye" },
+    { color: "#772953", name: "Aubergine" },
+    { color: "#c7162b", name: "Merah" },
+    { color: "#0e8420", name: "Hijau" },
+    { color: "#1e6f9f", name: "Biru" },
+    { color: "#6f6f6f", name: "Grafit" }
   ];
 
   const settingsSide = () =>
@@ -799,9 +799,9 @@
 
   function aboutSettingsPanel() {
     return '' +
-      '<h2>Tentang</h2><p class="sub">Portofolio macOS Web Edition.</p>' +
+      '<h2>Tentang</h2><p class="sub">Portofolio Ubuntu Web Edition.</p>' +
       '<div class="set-group">' +
-        '<div class="set-row"><span>Versi</span><span class="hint">1.0.0</span></div>' +
+        '<div class="set-row"><span>Versi</span><span class="hint">24.04</span></div>' +
         '<div class="set-row"><span>Dibangun dengan</span><span class="hint">HTML · CSS · JavaScript</span></div>' +
         '<div class="set-row"><span>Konten</span><span class="hint">assets/js/data.js</span></div>' +
         '<div class="set-row"><span>Pemilik</span><span class="hint">' + esc(P.profile.name) + '</span></div>' +
@@ -881,12 +881,12 @@
         '<div class="welcome-hero">' +
           '<span class="welcome-badge">' + icon("sparkle") + 'Portofolio interaktif</span>' +
           '<h1>Selamat datang, saya ' + esc(p.name.split(" ")[0]) + '.</h1>' +
-          '<p>' + esc(p.tagline) + ' Jelajahi desktop ini seperti Mac sungguhan — buka Finder, jalankan Terminal, atau baca catatan saya.</p>' +
+          '<p>' + esc(p.tagline) + ' Jelajahi desktop ini seperti Ubuntu sungguhan — buka Berkas, jalankan Terminal, atau baca catatan saya.</p>' +
         '</div>' +
         '<div class="welcome-body">' +
           '<button class="welcome-link" data-open-app="finder" data-section="projects">' +
             '<span class="w-ic">' + appIcon("project") + '</span>' +
-            '<span><b>Lihat proyek</b><span>' + P.projects.length + ' proyek pilihan di Finder</span></span>' + icon("chev-right") +
+            '<span><b>Lihat proyek</b><span>' + P.projects.length + ' proyek pilihan di Berkas</span></span>' + icon("chev-right") +
           '</button>' +
           '<button class="welcome-link" data-open-app="terminal">' +
             '<span class="w-ic">' + appIcon("terminal") + '</span>' +
@@ -901,7 +901,7 @@
             '<span><b>Baca CV</b><span>Ringkasan fokus & keahlian</span></span>' + icon("chev-right") +
           '</button>' +
         '</div>' +
-        '<div class="welcome-foot">Tips: tekan ⌘/Ctrl + Space untuk Spotlight, atau klik kanan desktop untuk opsi cepat.</div>' +
+        '<div class="welcome-foot">Tips: tekan Ctrl + Space untuk Activities, atau klik kanan desktop untuk opsi cepat.</div>' +
       '</div>';
   }
 
@@ -910,12 +910,13 @@
       '<div class="aboutmac">' +
         '<span class="brand-a am-logo" aria-hidden="true">A</span>' +
         '<h1>Abook Pro</h1>' +
-        '<div class="am-sub">14 inci, 2026</div>' +
+        '<div class="am-sub">Ubuntu 24.04 LTS · 64-bit</div>' +
         '<div class="am-specs">' +
-          '<div><span>Chip</span><b>Portfolio M3 Pro</b></div>' +
+          '<div><span>Sistem operasi</span><b>Ubuntu 24.04 LTS</b></div>' +
+          '<div><span>Lingkungan desktop</span><b>GNOME 46 · Wayland</b></div>' +
+          '<div><span>Prosesor</span><b>Portfolio M3 Pro</b></div>' +
           '<div><span>Memori</span><b>16 GB</b></div>' +
           '<div><span>Penyimpanan</span><b>512 GB SSD</b></div>' +
-          '<div><span>Layar</span><b>Liquid Retina XDR</b></div>' +
           '<div><span>Nomor seri</span><b>ANTONO-2026-WEB</b></div>' +
         '</div>' +
         '<p class="am-note">Portofolio ini dibangun dengan HTML, CSS, dan JavaScript murni — tanpa framework, tanpa gambar eksternal.</p>' +
@@ -927,7 +928,7 @@
      ------------------------------------------------------------ */
   const APPS = {
     finder: {
-      name: "Finder", icon: "app-finder", width: 930, height: 590, singleton: true,
+      name: "Berkas", icon: "app-finder", width: 930, height: 590, singleton: true,
       subtitle: "Jelajahi profil, proyek, dan pengalaman",
       render: renderFinder, init: initFinder
     },
@@ -947,7 +948,7 @@
           '<div class="term-scroll" data-term-scroll>' +
             '<div data-term-out></div>' +
             '<div class="term-inputline">' +
-              '<span class="term-prompt"><span class="term-green">antono</span>@<span class="term-green">portfolio</span> <span class="path">~</span> %</span>' +
+              '<span class="term-prompt"><span class="term-green">antono</span>@<span class="term-green">abook</span> <span class="path">~</span> $</span>' +
               '<input class="term-input" data-term-input spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Perintah terminal">' +
             '</div>' +
           '</div>' +
@@ -976,7 +977,7 @@
       render: renderResume, init: initResume
     },
     settings: {
-      name: "Pengaturan Sistem", icon: "app-settings", width: 800, height: 550, singleton: true,
+      name: "Pengaturan", icon: "app-settings", width: 800, height: 550, singleton: true,
       subtitle: "Tema, wallpaper, dan dock",
       render: renderSettings, init: initSettings
     },
@@ -986,7 +987,7 @@
       render: renderWelcome
     },
     aboutmac: {
-      name: "Tentang Mac Ini", icon: "app-about", width: 460, height: 470, singleton: true,
+      name: "Tentang Sistem", icon: "app-about", width: 460, height: 470, singleton: true,
       resizable: false,
       render: renderAboutMac
     }
