@@ -131,7 +131,7 @@
           '</div>' +
         '</section>' +
 
-        '<footer class="m-footer">© 2026 ' + esc(p.name) + ' · Dibuat dengan HTML, CSS &amp; JavaScript.<br>Buka di layar lebar untuk menjelajahi versi desktop Ubuntu interaktif.</footer>' +
+        '<footer class="m-footer">© 2026 ' + esc(p.name) + ' · Dibuat dengan HTML, CSS &amp; JavaScript.<br>Buka di layar lebar untuk menjelajahi versi desktop macOS interaktif.</footer>' +
       '</main>';
   }
 
